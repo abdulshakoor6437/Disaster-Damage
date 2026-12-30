@@ -1,0 +1,7 @@
+{
+  "n_test_buildings": 53850,
+  "balanced_accuracy_1000_per_class": 0.75025,
+  "balanced_macro_f1": 0.7482874966234891,
+  "all_accuracy": 0.7195728876508821,
+  "all_macro_f1": 0.5890010049925767
+}
