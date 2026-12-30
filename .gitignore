@@ -5,10 +5,12 @@ __pycache__/
 *.npz
 *.tar
 *.tar.gz
+!best_model.pth
 train/
 test/
 train_images_labels_targets/
 test_images_labels_targets/
 outputs/
 *.log
-test_results*.json
+!sample_data/
+!sample_data/**

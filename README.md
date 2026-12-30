@@ -56,11 +56,9 @@ python -m streamlit run dashboard.py
 The dashboard needs `best_model.pth` in the project folder. Use the sidebar to choose
 the data folder.
 
-## Experimental code (not trained)
-`dataset.py`, `model.py`, `train.py`, `evaluate.py`, `predict.py` and
-`xbd_damage_assessment_kaggle.ipynb` implement a Siamese U-Net for full building
-localization plus damage classification. It needs a GPU (about 5 hours per epoch on a
-laptop CPU), so it was written but **not trained**. No results are reported for it.
+The dashboard defaults to the bundled `sample_data` folder when present; otherwise it
+uses `~/Downloads/test_images_labels_targets/test`. If `calib.json` is present beside
+the model, the optional false-alarm correction slider is shown.
 
 ## Acknowledgements
 Gupta et al., "xBD: A Dataset for Assessing Building Damage from Satellite Imagery".

@@ -16,7 +16,12 @@ from torchvision import models
 
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_DATA = str(Path.home() / "Downloads" / "test_images_labels_targets" / "test")
+SAMPLE_DATA = ROOT / "sample_data"
+DEFAULT_DATA = str(
+    SAMPLE_DATA
+    if SAMPLE_DATA.is_dir()
+    else Path.home() / "Downloads" / "test_images_labels_targets" / "test"
+)
 CLASSES = ["no-damage", "minor-damage", "major-damage", "destroyed"]
 COLORS = ["#2ecc71", "#f1c40f", "#e67e22", "#e74c3c"]
 CLASS_TO_INDEX = {name: index for index, name in enumerate(CLASSES)}
