@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 import streamlit as st
 import torch
 import torch.nn as nn
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, UnidentifiedImageError
 from torchvision import models
 
 
@@ -103,33 +103,49 @@ def to_tensor(images: np.ndarray) -> torch.Tensor:
     return torch.from_numpy(np.ascontiguousarray(normalized.transpose(0, 3, 1, 2)))
 
 
-@st.cache_data(show_spinner="Predicting buildings in this scene...")
-def predict_scene(data_dir: str, scene: str) -> dict:
-    base = Path(data_dir)
-    label_path = base / "labels" / f"{scene}_post_disaster.json"
-    with label_path.open(encoding="utf-8") as file:
-        features = json.load(file)["features"]["xy"]
+def parse_xbd_json(raw: bytes) -> tuple[list[list[list[tuple[float, float]]]], list[int]]:
+    try:
+        payload = json.loads(raw.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError("The building outlines JSON is invalid or cannot be parsed.") from exc
+    features = payload.get("features", {}) if isinstance(payload, dict) else {}
+    xy = features.get("xy") if isinstance(features, dict) else None
+    if not isinstance(xy, list) or not xy:
+        lng_lat = features.get("lng_lat") if isinstance(features, dict) else None
+        if isinstance(lng_lat, list) and lng_lat:
+            raise ValueError("This JSON contains only lng_lat coordinates. Pixel-coordinate building outlines are required.")
+        raise ValueError("The JSON does not contain features.xy pixel-coordinate building polygons.")
+    polygon_points, labels = [], []
+    for feature in xy:
+        if not isinstance(feature, dict) or not isinstance(feature.get("wkt"), str):
+            continue
+        try:
+            rings, _ = parse_wkt(feature["wkt"])
+        except (ValueError, TypeError):
+            continue
+        polygon_points.append(rings)
+        subtype = (feature.get("properties") or {}).get("subtype")
+        labels.append(CLASS_TO_INDEX.get(subtype, -1))
+    if not polygon_points:
+        raise ValueError("No valid pixel-coordinate building polygons were found in features.xy.")
+    return polygon_points, labels
 
+
+@st.cache_data(show_spinner="Predicting buildings in this scene...", max_entries=8)
+def predict_from_bytes(pre_bytes: bytes, post_bytes: bytes, polygon_points: tuple, real_labels: tuple[int, ...]) -> dict:
+    pre = Image.open(io.BytesIO(pre_bytes)).convert("RGB")
+    post = Image.open(io.BytesIO(post_bytes)).convert("RGB")
+    if pre.size != post.size:
+        raise ValueError("Pre- and post-disaster images must have the same dimensions.")
     buildings = []
-    for feature in features:
-        rings, box = parse_wkt(feature["wkt"])
-        subtype = feature.get("properties", {}).get("subtype")
-        real_label = CLASS_TO_INDEX.get(subtype, -1)
-        buildings.append(
-            {
-                "rings": rings,
-                "box": box,
-                "centroid_x": (box[0] + box[2]) / 2,
-                "centroid_y": (box[1] + box[3]) / 2,
-                "real_label": real_label,
-            }
-        )
-
-    image_dir = base / "images"
-    pre_path = image_dir / f"{scene}_pre_disaster.png"
-    post_path = image_dir / f"{scene}_post_disaster.png"
-    pre = Image.open(pre_path).convert("RGB")
-    post = Image.open(post_path).convert("RGB")
+    for rings, real_label in zip(polygon_points, real_labels):
+        all_points = [point for ring in rings for point in ring]
+        xs, ys = zip(*all_points)
+        box = (min(xs), min(ys), max(xs), max(ys))
+        buildings.append({"rings": rings, "box": box,
+                          "centroid_x": (box[0] + box[2]) / 2,
+                          "centroid_y": (box[1] + box[3]) / 2,
+                          "real_label": real_label})
     log_probs = np.empty((len(buildings), len(CLASSES)), dtype=np.float32)
     model = load_model()
     for start in range(0, len(buildings), 128):
@@ -146,6 +162,32 @@ def predict_scene(data_dir: str, scene: str) -> dict:
         "pre_image": np.asarray(pre),
         "post_image": np.asarray(post),
     }
+
+
+@st.cache_data(show_spinner="Loading sample scene...", max_entries=8)
+def predict_scene(data_dir: str, scene: str) -> dict:
+    base = Path(data_dir)
+    label_path = base / "labels" / f"{scene}_post_disaster.json"
+    with label_path.open(encoding="utf-8") as file:
+        polygon_points, labels = parse_xbd_json(file.read().encode("utf-8"))
+    image_dir = base / "images"
+    pre_bytes = (image_dir / f"{scene}_pre_disaster.png").read_bytes()
+    post_bytes = (image_dir / f"{scene}_post_disaster.png").read_bytes()
+    return predict_from_bytes(pre_bytes, post_bytes, tuple(tuple(rings) for rings in polygon_points), tuple(labels))
+
+
+@st.cache_resource
+def load_detector():
+    from building_detector import XView2Localizer
+
+    return XView2Localizer(ROOT / "detector_weights" / "xview2_localization.h5",
+                           ROOT / "detector_weights" / "xview2_mean.npy")
+
+
+@st.cache_data(show_spinner="Detecting building outlines on CPU...", max_entries=4)
+def detect_buildings(pre_bytes: bytes) -> list[list[tuple[float, float]]]:
+    pre = Image.open(io.BytesIO(pre_bytes)).convert("RGB")
+    return load_detector().detect(np.asarray(pre))
 
 
 def score_scene(result: dict, tau: float, prior: list[float] | None) -> np.ndarray:
@@ -217,6 +259,17 @@ def make_map(
     return Image.alpha_composite(Image.alpha_composite(base, fill_layer), outline_layer).convert("RGB")
 
 
+def make_detection_map(image_array: np.ndarray, buildings: list[dict]) -> Image.Image:
+    image = Image.fromarray(image_array).convert("RGB")
+    draw = ImageDraw.Draw(image)
+    for building in buildings:
+        for ring in building["rings"]:
+            points = [(int(x), int(y)) for x, y in ring]
+            if len(points) >= 3:
+                draw.polygon(points, outline="#00e5ff", width=3)
+    return image
+
+
 def dataframe_for_scene(result: dict, predictions: np.ndarray) -> pd.DataFrame:
     rows = []
     for index, building in enumerate(result["buildings"]):
@@ -233,7 +286,7 @@ def dataframe_for_scene(result: dict, predictions: np.ndarray) -> pd.DataFrame:
                 "prob_minor": float(probability[1]),
                 "prob_major": float(probability[2]),
                 "prob_destroyed": float(probability[3]),
-                "real_label": CLASSES[building["real_label"]] if building["real_label"] >= 0 else "",
+                "real_label": CLASSES[building["real_label"]] if building["real_label"] >= 0 else "n/a",
             }
         )
     return pd.DataFrame(rows)
@@ -285,29 +338,69 @@ def main() -> None:
     )
 
     with st.sidebar:
-        data_dir = st.text_input("Data folder", DEFAULT_DATA)
-        data_path = Path(data_dir)
-        label_folder = data_path / "labels"
-        label_files = sorted(label_folder.glob("*_post_disaster.json")) if label_folder.exists() else []
-        if not label_files:
-            st.error(f"No *_post_disaster.json labels found in {label_folder}")
-            st.stop()
-        scenes = [path.name.removesuffix("_post_disaster.json") for path in label_files]
-        events = sorted({scene.split("_", 1)[0] for scene in scenes})
-        event = st.selectbox("Disaster event", events)
-        event_scenes = [scene for scene in scenes if scene.split("_", 1)[0] == event]
-        scene = st.selectbox("Scene", event_scenes)
-        map_view = st.radio(
-            "Map view",
-            [
-                "Prediction",
-                "Real labels",
-                "Post-disaster",
-                "Pre-disaster",
-                "Side by side (pre | prediction)",
-                "Uncertain buildings",
-            ],
-        )
+        source = st.radio("Data source", ["Sample scenes", "Upload my own scene"], index=0)
+        data_path = Path(st.text_input("Data folder", DEFAULT_DATA)) if source == "Sample scenes" else None
+        scene = "Uploaded scene"
+        event_scenes = []
+        event = ""
+        upload_inputs = None
+        uploaded_labels = []
+        automatic_detection = False
+        if source == "Sample scenes":
+            label_folder = data_path / "labels"
+            label_files = sorted(label_folder.glob("*_post_disaster.json")) if label_folder.exists() else []
+            if not label_files:
+                st.error(f"No *_post_disaster.json labels found in {label_folder}")
+                st.stop()
+            scenes = [path.name.removesuffix("_post_disaster.json") for path in label_files]
+            events = sorted({item.split("_", 1)[0] for item in scenes})
+            event = st.selectbox("Disaster event", events)
+            event_scenes = [item for item in scenes if item.split("_", 1)[0] == event]
+            scene = st.selectbox("Scene", event_scenes)
+        else:
+            outline_source = st.radio(
+                "Building outlines",
+                ["Upload xBD JSON", "Automatic detection"],
+                key="outline_source",
+            )
+            automatic_detection = outline_source == "Automatic detection"
+            pre_file = st.file_uploader("Pre-disaster image", type=["png", "jpg", "jpeg", "tif", "tiff"], key="upload_pre")
+            post_file = st.file_uploader("Post-disaster image", type=["png", "jpg", "jpeg", "tif", "tiff"], key="upload_post")
+            json_file = None if automatic_detection else st.file_uploader("Building outlines", type=["json"], key="upload_json")
+            if automatic_detection:
+                st.caption("The xView2 localization model proposes building outlines; the Siamese classifier scores damage for each detected polygon.")
+            else:
+                st.caption("The model rates the damage of the outlined buildings. It does not find buildings by itself.")
+            if pre_file and post_file and (automatic_detection or json_file):
+                try:
+                    pre_bytes, post_bytes = pre_file.getvalue(), post_file.getvalue()
+                    with Image.open(io.BytesIO(pre_bytes)) as check_pre, Image.open(io.BytesIO(post_bytes)) as check_post:
+                        if check_pre.size != check_post.size:
+                            st.error("Pre- and post-disaster images must have the same dimensions.")
+                            st.stop()
+                        image_size = check_pre.size
+                    if automatic_detection:
+                        detected_polygons = detect_buildings(pre_bytes)
+                        if not detected_polygons:
+                            st.error("Automatic building detection returned no valid polygons for this image.")
+                            st.stop()
+                        polygon_points = [[polygon] for polygon in detected_polygons]
+                        uploaded_labels = [-1] * len(polygon_points)
+                    else:
+                        polygon_points, uploaded_labels = parse_xbd_json(json_file.getvalue())
+                    upload_inputs = (pre_bytes, post_bytes, polygon_points, uploaded_labels)
+                    scene = Path(pre_file.name).stem.removesuffix("_pre_disaster")
+                    if image_size != (1024, 1024):
+                        st.warning("The model was trained on 1024x1024 xBD images (about 0.5 m per pixel); other sizes or sources may give unreliable results.")
+                except (ValueError, OSError, UnidentifiedImageError) as exc:
+                    st.error(str(exc) if isinstance(exc, ValueError) else "The uploaded image could not be opened. Use a valid PNG, JPG, or TIFF image.")
+                    st.stop()
+        map_options = ["Prediction", "Post-disaster", "Pre-disaster", "Side by side (pre | prediction)", "Uncertain buildings"]
+        if source == "Sample scenes" or any(label >= 0 for label in uploaded_labels):
+            map_options.insert(1, "Real labels")
+        if automatic_detection:
+            map_options.insert(1, "Detected buildings")
+        map_view = st.radio("Map view", map_options)
         selected_names = st.multiselect("Show damage classes", CLASSES, default=CLASSES)
         confidence_threshold = st.slider("Confidence threshold", 0.40, 0.95, 0.60, 0.05)
         prior = load_prior()
@@ -315,7 +408,15 @@ def main() -> None:
         if prior is not None:
             tau = st.slider("False-alarm correction", 0.0, 1.5, 0.0, 0.25)
 
-    result = predict_scene(str(data_path.resolve()), scene)
+    if source == "Sample scenes":
+        result = predict_scene(str(data_path.resolve()), scene)
+    else:
+        if upload_inputs is None:
+            required = "both disaster images" if automatic_detection else "both disaster images and one xBD building-outline JSON"
+            st.info(f"Upload {required} to run predictions.")
+            st.stop()
+        pre_bytes, post_bytes, polygon_points, uploaded_labels = upload_inputs
+        result = predict_from_bytes(pre_bytes, post_bytes, tuple(tuple(rings) for rings in polygon_points), tuple(uploaded_labels))
     buildings = result["buildings"]
     if not buildings:
         st.info("This scene has no buildings.")
@@ -334,6 +435,7 @@ def main() -> None:
         i for i in filtered_indices
         if buildings[i]["real_label"] >= 0
     ]
+    has_real_labels = any(building["real_label"] >= 0 for building in buildings)
     match_rate = (
         sum(predicted_classes[i] == buildings[i]["real_label"] for i in matched) / len(matched)
         if matched else None
@@ -362,7 +464,10 @@ def main() -> None:
         with center:
             st.subheader(scene.replace("_", " "))
             post_image = Image.fromarray(result["post_image"])
-            if map_view in ("Post-disaster", "Pre-disaster"):
+            if map_view == "Detected buildings":
+                map_image = make_detection_map(result["pre_image"], buildings)
+                st.image(map_image, caption=f"Detected building outlines ({len(buildings)})")
+            elif map_view in ("Post-disaster", "Pre-disaster"):
                 image = result["post_image"] if map_view == "Post-disaster" else result["pre_image"]
                 map_image = Image.fromarray(image)
                 st.image(map_image, caption=map_view)
@@ -409,14 +514,15 @@ def main() -> None:
                 )
             )
             st.plotly_chart(plotly_layout(donut, "Predicted class share"))
-            real_counts = counts_by_class(
-                [buildings[i]["real_label"] for i in filtered_indices if buildings[i]["real_label"] >= 0]
-            )
-            bars = go.Figure()
-            bars.add_bar(name="Predicted", x=CLASSES, y=class_counts, marker_color=COLORS)
-            bars.add_bar(name="Real labels", x=CLASSES, y=real_counts, marker_color="#8a8a91")
-            bars.update_layout(barmode="group")
-            st.plotly_chart(plotly_layout(bars, "Predicted vs real counts"))
+            if has_real_labels:
+                real_counts = counts_by_class(
+                    [buildings[i]["real_label"] for i in filtered_indices if buildings[i]["real_label"] >= 0]
+                )
+                bars = go.Figure()
+                bars.add_bar(name="Predicted", x=CLASSES, y=class_counts, marker_color=COLORS)
+                bars.add_bar(name="Real labels", x=CLASSES, y=real_counts, marker_color="#8a8a91")
+                bars.update_layout(barmode="group")
+                st.plotly_chart(plotly_layout(bars, "Predicted vs real counts"))
         st.download_button(
             "Download predictions (CSV)",
             data=scene_table_csv,
@@ -425,7 +531,8 @@ def main() -> None:
         )
         st.caption(
             "Model: Siamese ResNet18 on pre/post building crops. Test set (balanced): "
-            "75.0% accuracy, macro-F1 0.748. Building outlines come from the label files."
+            "75.0% accuracy, macro-F1 0.748. These results used supplied building outlines "
+            "and do not measure automatic detection."
         )
 
     with inspector_tab:
@@ -452,7 +559,7 @@ def main() -> None:
         with details_col:
             st.markdown(f"**Predicted:** {CLASSES[pred_class]}")
             st.markdown(f"**Confidence:** {confidences[building_number]:.1%}")
-            st.markdown(f"**Real label:** {CLASSES[real_class] if real_class >= 0 else 'unknown'}")
+            st.markdown(f"**Real label:** {CLASSES[real_class] if real_class >= 0 else 'n/a'}")
             st.markdown(
                 f"**Result:** {'Correct' if real_class >= 0 and pred_class == real_class else 'Wrong' if real_class >= 0 else 'n/a'}"
             )
@@ -474,7 +581,7 @@ def main() -> None:
                 "predicted class": CLASSES[int(predicted_classes[index])],
                 "confidence": float(confidences[index]),
                 "real label": CLASSES[buildings[index]["real_label"]]
-                if buildings[index]["real_label"] >= 0 else "unknown",
+                if buildings[index]["real_label"] >= 0 else "n/a",
             }
             for index in uncertain_order
         ]
@@ -482,78 +589,56 @@ def main() -> None:
         st.dataframe(pd.DataFrame(uncertain_rows), hide_index=True)
 
     with event_tab:
-        scene_limit = st.slider("Number of scenes to analyze", 5, 60, 20)
-        if st.button("Analyze event"):
-            chosen_scenes = sorted(event_scenes)[:scene_limit]
-            progress = st.progress(0.0)
-            event_rows = []
-            all_event_predictions: list[int] = []
-            for scene_index, event_scene in enumerate(chosen_scenes):
-                event_result = predict_scene(str(data_path.resolve()), event_scene)
-                event_probabilities = score_scene(event_result, tau, prior)
-                event_predicted = event_probabilities.argmax(axis=1)
-                event_damaged = int(np.isin(event_predicted, [1, 2, 3]).sum())
-                count = len(event_predicted)
-                share = event_damaged / count if count else 0.0
-                event_severity, _ = severity_label(share)
-                event_rows.append(
-                    {
-                        "scene": event_scene,
-                        "buildings": count,
-                        "damaged share": share,
-                        "severity": event_severity,
-                        "class_counts": counts_by_class(event_predicted),
-                    }
-                )
-                all_event_predictions.extend(event_predicted.tolist())
-                progress.progress((scene_index + 1) / len(chosen_scenes))
-            st.session_state["event_summary"] = {
-                "event": event,
-                "rows": event_rows,
-                "all_predictions": all_event_predictions,
-                "scenes": chosen_scenes,
-            }
-
-        summary = st.session_state.get("event_summary")
-        if summary and summary["event"] == event:
-            event_rows = summary["rows"]
-            total_buildings = sum(row["buildings"] for row in event_rows)
-            total_damaged = sum(sum(row["class_counts"][1:]) for row in event_rows)
-            event_damaged_share = total_damaged / total_buildings if total_buildings else 0.0
-            card1, card2 = st.columns(2)
-            with card1:
-                metric_card("Total buildings", f"{total_buildings:,}")
-            with card2:
-                metric_card("Total damaged share", f"{event_damaged_share:.1%}", "#e74c3c")
-            event_counts = counts_by_class(summary["all_predictions"])
-            event_donut = go.Figure(
-                go.Pie(labels=CLASSES, values=event_counts, hole=0.58, marker=dict(colors=COLORS))
-            )
-            st.plotly_chart(plotly_layout(event_donut, "Event predicted class share"))
-            stacked = go.Figure()
-            for class_index, class_name in enumerate(CLASSES):
-                stacked.add_bar(
-                    name=class_name,
-                    x=[row["scene"] for row in event_rows],
-                    y=[row["class_counts"][class_index] for row in event_rows],
-                    marker_color=COLORS[class_index],
-                )
-            stacked.update_layout(barmode="stack")
-            st.plotly_chart(plotly_layout(stacked, "Predicted class counts per scene"))
-            table_rows = [
-                {key: row[key] for key in ("scene", "buildings", "damaged share", "severity")}
-                for row in event_rows
-            ]
-            event_table = pd.DataFrame(table_rows).sort_values("damaged share", ascending=False)
-            st.dataframe(event_table, hide_index=True)
-            st.download_button(
-                "Download event table (CSV)",
-                data=event_table.to_csv(index=False).encode("utf-8"),
-                file_name=f"{event}_event_summary.csv",
-                mime="text/csv",
-            )
+        if source == "Upload my own scene":
+            st.info("Event summary works with the sample scenes only")
         else:
-            st.info("Select Analyze event to calculate the event summary.")
+            scene_limit = st.slider("Number of scenes to analyze", 5, 60, 20)
+            if st.button("Analyze event"):
+                chosen_scenes = sorted(event_scenes)[:scene_limit]
+                progress = st.progress(0.0)
+                event_rows = []
+                all_event_predictions: list[int] = []
+                for scene_index, event_scene in enumerate(chosen_scenes):
+                    event_result = predict_scene(str(data_path.resolve()), event_scene)
+                    event_probabilities = score_scene(event_result, tau, prior)
+                    event_predicted = event_probabilities.argmax(axis=1)
+                    event_damaged = int(np.isin(event_predicted, [1, 2, 3]).sum())
+                    count = len(event_predicted)
+                    share = event_damaged / count if count else 0.0
+                    event_severity, _ = severity_label(share)
+                    event_rows.append({"scene": event_scene, "buildings": count, "damaged share": share,
+                                       "severity": event_severity, "class_counts": counts_by_class(event_predicted)})
+                    all_event_predictions.extend(event_predicted.tolist())
+                    progress.progress((scene_index + 1) / len(chosen_scenes))
+                st.session_state["event_summary"] = {"event": event, "rows": event_rows,
+                    "all_predictions": all_event_predictions, "scenes": chosen_scenes}
+            summary = st.session_state.get("event_summary")
+            if summary and summary["event"] == event:
+                event_rows = summary["rows"]
+                total_buildings = sum(row["buildings"] for row in event_rows)
+                total_damaged = sum(sum(row["class_counts"][1:]) for row in event_rows)
+                event_damaged_share = total_damaged / total_buildings if total_buildings else 0.0
+                card1, card2 = st.columns(2)
+                with card1:
+                    metric_card("Total buildings", f"{total_buildings:,}")
+                with card2:
+                    metric_card("Total damaged share", f"{event_damaged_share:.1%}", "#e74c3c")
+                event_counts = counts_by_class(summary["all_predictions"])
+                event_donut = go.Figure(go.Pie(labels=CLASSES, values=event_counts, hole=0.58, marker=dict(colors=COLORS)))
+                st.plotly_chart(plotly_layout(event_donut, "Event predicted class share"))
+                stacked = go.Figure()
+                for class_index, class_name in enumerate(CLASSES):
+                    stacked.add_bar(name=class_name, x=[row["scene"] for row in event_rows],
+                                    y=[row["class_counts"][class_index] for row in event_rows], marker_color=COLORS[class_index])
+                stacked.update_layout(barmode="stack")
+                st.plotly_chart(plotly_layout(stacked, "Predicted class counts per scene"))
+                event_table = pd.DataFrame([{key: row[key] for key in ("scene", "buildings", "damaged share", "severity")}
+                                            for row in event_rows]).sort_values("damaged share", ascending=False)
+                st.dataframe(event_table, hide_index=True)
+                st.download_button("Download event table (CSV)", data=event_table.to_csv(index=False).encode("utf-8"),
+                                   file_name=f"{event}_event_summary.csv", mime="text/csv")
+            else:
+                st.info("Select Analyze event to calculate the event summary.")
 
     with report_tab:
         results_path = ROOT / "test_results.json"
@@ -581,22 +666,23 @@ def main() -> None:
             ),
             hide_index=True,
         )
-        matrix, class_metrics = known_label_metrics(buildings, probabilities)
-        heatmap = go.Figure(
-            go.Heatmap(
-                z=matrix,
-                x=CLASSES,
-                y=CLASSES,
-                colorscale="Blues",
-                text=matrix,
-                texttemplate="%{text}",
-                hovertemplate="Real %{y}<br>Predicted %{x}<br>Count %{z}<extra></extra>",
+        if has_real_labels:
+            matrix, class_metrics = known_label_metrics(buildings, probabilities)
+            heatmap = go.Figure(
+                go.Heatmap(
+                    z=matrix,
+                    x=CLASSES,
+                    y=CLASSES,
+                    colorscale="Blues",
+                    text=matrix,
+                    texttemplate="%{text}",
+                    hovertemplate="Real %{y}<br>Predicted %{x}<br>Count %{z}<extra></extra>",
+                )
             )
-        )
-        heatmap.update_layout(xaxis_title="Predicted", yaxis_title="Real")
-        st.plotly_chart(plotly_layout(heatmap, "Current scene confusion matrix"))
-        st.dataframe(class_metrics, hide_index=True)
-        st.caption("These precision, recall, and confusion-matrix results describe this one scene, not the full test set.")
+            heatmap.update_layout(xaxis_title="Predicted", yaxis_title="Real")
+            st.plotly_chart(plotly_layout(heatmap, "Current scene confusion matrix"))
+            st.dataframe(class_metrics, hide_index=True)
+            st.caption("These precision, recall, and confusion-matrix results describe this one scene, not the full test set.")
         curves = ROOT / "curves.png"
         if curves.exists():
             st.image(Image.open(curves), caption="Training curves")
