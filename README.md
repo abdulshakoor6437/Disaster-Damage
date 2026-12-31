@@ -1,64 +1,57 @@
-# xBD Disaster Damage Assessment
+# xBD Building Damage Assessment
 
-A Siamese neural network that compares pre-disaster and post-disaster satellite images
-and classifies the damage of each building as **no damage, minor, major or destroyed**.
-Includes an interactive Streamlit dashboard. Built as an Artificial Neural Networks
-final project at SZABIST and trained on a laptop CPU.
+This project compares satellite images from before and after a disaster and predicts building damage as no damage, minor damage, major damage, or destroyed. The Streamlit dashboard includes bundled sample scenes and supports uploaded scenes with supplied xBD outlines. Automatic building detection is available only in a local installation with the detector files and optional dependencies.
+
+## How it works
+
+Each building outline is used to crop 64×64 regions from the pre- and post-disaster images. A shared Siamese ResNet18 encodes both crops, and a classifier predicts the damage class. The classifier rates the buildings in the supplied outlines; it does not locate buildings by itself.
 
 ## Dataset
-[xBD / xView2](https://xview2.org/dataset): 2,799 training image pairs from 10 disaster
-events and about 160,000 labelled buildings. Free for non-commercial research
-(CC BY-NC-SA 4.0). **Not included** in this repository: register at xview2.org to download it.
 
-## Method
-- Each building is cut out of the pre and post image (64x64 crop).
-- A shared pretrained ResNet18 encodes both crops. The features (pre, post and their
-  absolute difference) go into a small dense classifier.
-- Classes are balanced during training. Regularization: augmentation, dropout, weight
-  decay, label smoothing, gradient clipping, cosine learning rate, early stopping.
-- Training and validation are split by scene inside each disaster event.
-- All model choices were made on the validation set. The test set was used once, at the end.
+The model was developed with the [xBD dataset](https://xview2.org/dataset), released for non-commercial use under **CC BY-NC-SA 4.0**. The dataset is not included in this repository. Please download it from the official source and follow its terms. Credit: Gupta et al., [“xBD: A Dataset for Assessing Building Damage from Satellite Imagery”](https://arxiv.org/abs/1911.09296).
 
 ## Results
-| Set | Accuracy | Macro-F1 |
-|---|---|---|
-| Validation (balanced, 4,000 buildings) | 0.757 | 0.756 |
-| Test (balanced, 4,000 buildings) | 0.750 | 0.748 |
 
-On the full test set (53,850 buildings, about 77% undamaged): accuracy 0.720, balanced
-accuracy 0.741. Destroyed buildings are found best (recall 0.90). Minor damage is the
-hardest class (F1 0.68), mostly confused with major damage.
+| Evaluation | Accuracy | Balanced accuracy | Macro-F1 | Localization precision | Localization recall | Localization F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Classifier, balanced test crops | 75.0% | — | 0.748 | — | — | — |
+| Classifier, all test buildings | 72.0% | 74.1% | — | — | — | — |
+| Image-only pipeline, 185-scene test sample | 78.7% on matched buildings | — | — | 68.1% | 47.1% | 55.7% |
+
+On the 185-scene image-only sample, **37.3% of real labeled buildings were both detected and assigned the correct damage class**. The image-only sample is not the full test set. The classifier and image-only pipeline results use different evaluation scopes.
 
 ## Limitations
-- The model rates buildings whose outlines are given in the label files. It does not
-  find buildings by itself.
-- It was trained on balanced classes, so on real data (mostly undamaged buildings) it
-  flags some undamaged buildings as damaged. `calibrate.py` can reduce this with a
-  prior correction chosen on validation data.
 
-## Main files
-| File | Purpose |
-|---|---|
-| `prepare_crops.py` | Reads labels, splits scenes, cuts building crops |
-| `train_crops.py` | Trains the Siamese ResNet18 and saves `best_model.pth` |
-| `evaluate_test.py` | One-time test evaluation |
-| `calibrate.py` | Optional false-alarm correction, tuned on validation only |
-| `dashboard.py` | Streamlit dashboard |
+- The hosted demo uses sample scenes and supplied building outlines. Automatic building detection runs locally only.
+- On the 185-scene test sample, the automatic detector found 47.1% of real building polygons at IoU ≥ 0.50. It misses about half of buildings, with lower recall in dense areas, so detected building counts are undercounts.
+- Damage percentages describe the buildings the pipeline detects; they do not repair missed buildings.
+- Training was run on a laptop CPU.
+- The test set was used for two systems: the classifier evaluation and the image-only pipeline sample. These results should not be treated as an untouched, single final benchmark.
 
-## Run
-```
-pip install -r requirements.txt
-python prepare_crops.py     # edit the DATA path at the top first
-python train_crops.py
-python evaluate_test.py     # run once, at the very end
+## Credits
+
+- xBD dataset and paper: Gupta et al., [CVPR Workshops 2019](https://arxiv.org/abs/1911.09296), dataset terms [CC BY-NC-SA 4.0](https://xview2.org/dataset).
+- Official xView2 baseline localization model: [DIUx-xView/xView2_baseline](https://github.com/DIUx-xView/xView2_baseline). Its repository lists the **BSD-3-Clause** license in [`LICENSE.md`](https://github.com/DIUx-xView/xView2_baseline/blob/master/LICENSE.md).
+
+## Live demo
+
+The source is available in the [Disaster-Damage GitHub repository](https://github.com/abdulshakoor6437/Disaster-Damage). No hosted Streamlit demo URL is configured here. The local dashboard opens with bundled sample scenes; automatic building detection requires local detector files.
+
+## Run locally
+
+The dashboard needs `best_model.pth` in the project folder. The bundled `sample_data` folder is used by default.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python -m streamlit run dashboard.py
 ```
-The dashboard needs `best_model.pth` in the project folder. Use the sidebar to choose
-the data folder.
 
-The dashboard defaults to the bundled `sample_data` folder when present; otherwise it
-uses `~/Downloads/test_images_labels_targets/test`. If `calib.json` is present beside
-the model, the optional false-alarm correction slider is shown.
+For local automatic building detection, install the detector-only packages and place the official checkpoint and mean file in `detector_weights/`:
 
-## Acknowledgements
-Gupta et al., "xBD: A Dataset for Assessing Building Damage from Satellite Imagery".
+```powershell
+python -m pip install -r requirements-local.txt
+```
+
+The separate Siamese U-Net files are untrained experimental code; the dashboard uses the Siamese ResNet18 classifier described above.

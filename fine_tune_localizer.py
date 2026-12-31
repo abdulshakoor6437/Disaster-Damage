@@ -96,11 +96,14 @@ optimizer.setup(model)
 start = time.perf_counter()
 losses = []
 updates = 0
+used_scenes = 0
 for batch_start in range(0, len(selected), BATCH):
     rows = selected[batch_start:batch_start + BATCH]
-    samples = [sample for row in rows if (sample := load_training_crop(row)) is not None]
+    prepared = [(row, sample) for row in rows if (sample := load_training_crop(row)) is not None]
+    samples = [sample for _, sample in prepared]
     if not samples:
         continue
+    used_scenes += len(prepared)
     x = np.stack([sample[0] for sample in samples]).astype(np.float32)
     y = np.stack([sample[1] for sample in samples]).astype(np.int32)
     model.cleargrads()
@@ -119,7 +122,9 @@ summary = {
     'fine_tuned_checkpoint': str(OUT_WEIGHTS.name),
     'training_split': str(TRAIN_LIST.relative_to(ROOT)),
     'validation_split_excluded_from_training': str(VAL_LIST.relative_to(ROOT)),
-    'training_scenes': len(selected),
+    'selected_scenes': len(selected),
+    'training_scenes': used_scenes,
+    'skipped_empty_scenes': len(selected) - used_scenes,
     'events': sorted({row['event'] for row in selected}),
     'scenes_per_event': SCENES_PER_EVENT,
     'patch_size': PATCH,

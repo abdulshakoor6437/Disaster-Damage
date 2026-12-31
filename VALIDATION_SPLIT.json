@@ -1,0 +1,1322 @@
+{
+  "evaluation_only": true,
+  "training_performed": false,
+  "sample_source": "VALIDATION_E2E.json end_to_end.scenes, reconstructed even/odd split with the same fixed seed",
+  "evaluated_scenes": 93,
+  "sample_scene_ids": [
+    "guatemala-volcano_00000013",
+    "guatemala-volcano_00000018",
+    "guatemala-volcano_00000024",
+    "hurricane-florence_00000044",
+    "hurricane-florence_00000156",
+    "hurricane-florence_00000164",
+    "hurricane-florence_00000256",
+    "hurricane-florence_00000275",
+    "hurricane-florence_00000325",
+    "hurricane-florence_00000419",
+    "hurricane-florence_00000431",
+    "hurricane-florence_00000531",
+    "hurricane-florence_00000533",
+    "hurricane-harvey_00000000",
+    "hurricane-harvey_00000071",
+    "hurricane-harvey_00000142",
+    "hurricane-harvey_00000212",
+    "hurricane-harvey_00000231",
+    "hurricane-harvey_00000284",
+    "hurricane-harvey_00000319",
+    "hurricane-harvey_00000337",
+    "hurricane-harvey_00000354",
+    "hurricane-harvey_00000435",
+    "hurricane-matthew_00000044",
+    "hurricane-matthew_00000050",
+    "hurricane-matthew_00000082",
+    "hurricane-matthew_00000102",
+    "hurricane-matthew_00000171",
+    "hurricane-matthew_00000231",
+    "hurricane-matthew_00000233",
+    "hurricane-matthew_00000368",
+    "hurricane-matthew_00000388",
+    "hurricane-matthew_00000392",
+    "hurricane-michael_00000146",
+    "hurricane-michael_00000183",
+    "hurricane-michael_00000225",
+    "hurricane-michael_00000249",
+    "hurricane-michael_00000344",
+    "hurricane-michael_00000444",
+    "hurricane-michael_00000474",
+    "hurricane-michael_00000494",
+    "hurricane-michael_00000505",
+    "hurricane-michael_00000524",
+    "mexico-earthquake_00000011",
+    "mexico-earthquake_00000017",
+    "mexico-earthquake_00000023",
+    "mexico-earthquake_00000031",
+    "mexico-earthquake_00000047",
+    "mexico-earthquake_00000083",
+    "mexico-earthquake_00000088",
+    "mexico-earthquake_00000089",
+    "mexico-earthquake_00000151",
+    "mexico-earthquake_00000185",
+    "midwest-flooding_00000140",
+    "midwest-flooding_00000156",
+    "midwest-flooding_00000162",
+    "midwest-flooding_00000202",
+    "midwest-flooding_00000204",
+    "midwest-flooding_00000206",
+    "midwest-flooding_00000270",
+    "midwest-flooding_00000329",
+    "midwest-flooding_00000394",
+    "midwest-flooding_00000442",
+    "palu-tsunami_00000019",
+    "palu-tsunami_00000047",
+    "palu-tsunami_00000057",
+    "palu-tsunami_00000073",
+    "palu-tsunami_00000110",
+    "palu-tsunami_00000137",
+    "palu-tsunami_00000171",
+    "palu-tsunami_00000175",
+    "palu-tsunami_00000182",
+    "palu-tsunami_00000191",
+    "santa-rosa-wildfire_00000023",
+    "santa-rosa-wildfire_00000091",
+    "santa-rosa-wildfire_00000109",
+    "santa-rosa-wildfire_00000135",
+    "santa-rosa-wildfire_00000161",
+    "santa-rosa-wildfire_00000170",
+    "santa-rosa-wildfire_00000173",
+    "santa-rosa-wildfire_00000272",
+    "santa-rosa-wildfire_00000324",
+    "santa-rosa-wildfire_00000333",
+    "socal-fire_00000010",
+    "socal-fire_00000057",
+    "socal-fire_00000156",
+    "socal-fire_00000220",
+    "socal-fire_00000247",
+    "socal-fire_00000331",
+    "socal-fire_00000436",
+    "socal-fire_00000994",
+    "socal-fire_00001110",
+    "socal-fire_00001167"
+  ],
+  "half_counts": {
+    "even": 47,
+    "odd": 46
+  },
+  "grid_min_distance_pixels": [
+    8,
+    12,
+    16
+  ],
+  "even_half_grid": [
+    {
+      "min_distance": 8,
+      "pixel_f1": 0.7589286779505012,
+      "polygon_precision": 0.2587314017227878,
+      "polygon_recall": 0.3785517873510541,
+      "polygon_f1": 0.30737743045864735,
+      "ground_truth_polygons": 4364,
+      "predicted_polygons": 6385,
+      "matched_polygons": 1652,
+      "mean_matched_iou": 0.6740903421045793
+    },
+    {
+      "min_distance": 12,
+      "pixel_f1": 0.772660561389447,
+      "polygon_precision": 0.32737450343084146,
+      "polygon_recall": 0.41544454628780936,
+      "polygon_f1": 0.3661886487578267,
+      "ground_truth_polygons": 4364,
+      "predicted_polygons": 5538,
+      "matched_polygons": 1813,
+      "mean_matched_iou": 0.6787792264396028
+    },
+    {
+      "min_distance": 16,
+      "pixel_f1": 0.7787573203858777,
+      "polygon_precision": 0.3822248614410135,
+      "polygon_recall": 0.4424839596700275,
+      "polygon_f1": 0.4101529311809686,
+      "ground_truth_polygons": 4364,
+      "predicted_polygons": 5052,
+      "matched_polygons": 1931,
+      "mean_matched_iou": 0.6811245781099902
+    }
+  ],
+  "best_even_setting": {
+    "min_distance": 16,
+    "pixel_f1": 0.7787573203858777,
+    "polygon_precision": 0.3822248614410135,
+    "polygon_recall": 0.4424839596700275,
+    "polygon_f1": 0.4101529311809686,
+    "ground_truth_polygons": 4364,
+    "predicted_polygons": 5052,
+    "matched_polygons": 1931,
+    "mean_matched_iou": 0.6811245781099902
+  },
+  "odd_confirmation": {
+    "baseline": {
+      "pixel_f1": 0.7902734941671222,
+      "polygon_precision": 0.4249781659388646,
+      "polygon_recall": 0.39657701711491444,
+      "polygon_f1": 0.41028667790893764,
+      "ground_truth_polygons": 6135,
+      "predicted_polygons": 5725,
+      "matched_polygons": 2433,
+      "mean_matched_iou": 0.678927834931588
+    },
+    "candidate": {
+      "pixel_f1": 0.7630564443262341,
+      "polygon_precision": 0.3957425410660409,
+      "polygon_recall": 0.384841075794621,
+      "polygon_f1": 0.3902156846541608,
+      "ground_truth_polygons": 6135,
+      "predicted_polygons": 5966,
+      "matched_polygons": 2361,
+      "mean_matched_iou": 0.6668199303290542
+    },
+    "polygon_f1_improved": false,
+    "pixel_f1_drop_points": 2.721704984088813,
+    "pixel_drop_within_one_point": false,
+    "kept": false
+  },
+  "overall": {
+    "before_default": {
+      "pixel_f1": 0.7980562784982906,
+      "polygon_precision": 0.4355073166004458,
+      "polygon_recall": 0.42804076578721784,
+      "polygon_f1": 0.4317417619367855,
+      "ground_truth_polygons": 10499,
+      "predicted_polygons": 10319,
+      "matched_polygons": 4494,
+      "mean_matched_iou": 0.6864059482699879
+    },
+    "split_candidate": {
+      "pixel_f1": 0.7709519676953865,
+      "polygon_precision": 0.38954438192049373,
+      "polygon_recall": 0.4088008381750643,
+      "polygon_f1": 0.3989403727285402,
+      "ground_truth_polygons": 10499,
+      "predicted_polygons": 11018,
+      "matched_polygons": 4292,
+      "mean_matched_iou": 0.6732556886852954
+    },
+    "after_active_pipeline": {
+      "pixel_f1": 0.7980562784982906,
+      "polygon_precision": 0.4355073166004458,
+      "polygon_recall": 0.42804076578721784,
+      "polygon_f1": 0.4317417619367855,
+      "ground_truth_polygons": 10499,
+      "predicted_polygons": 10319,
+      "matched_polygons": 4494,
+      "mean_matched_iou": 0.6864059482699879
+    }
+  },
+  "per_event": {
+    "guatemala-volcano": {
+      "scenes": 3,
+      "before": {
+        "pixel_f1": 0.7904076318841214,
+        "polygon_precision": 0.6373626373626373,
+        "polygon_recall": 0.6304347826086957,
+        "polygon_f1": 0.633879781420765,
+        "ground_truth_polygons": 92,
+        "predicted_polygons": 91,
+        "matched_polygons": 58,
+        "mean_matched_iou": 0.6627795840131825
+      },
+      "split_candidate": {
+        "pixel_f1": 0.7569368124086516,
+        "polygon_precision": 0.5353535353535354,
+        "polygon_recall": 0.5760869565217391,
+        "polygon_f1": 0.5549738219895288,
+        "ground_truth_polygons": 92,
+        "predicted_polygons": 99,
+        "matched_polygons": 53,
+        "mean_matched_iou": 0.6504156252123275
+      },
+      "after": {
+        "pixel_f1": 0.7904076318841214,
+        "polygon_precision": 0.6373626373626373,
+        "polygon_recall": 0.6304347826086957,
+        "polygon_f1": 0.633879781420765,
+        "ground_truth_polygons": 92,
+        "predicted_polygons": 91,
+        "matched_polygons": 58,
+        "mean_matched_iou": 0.6627795840131825
+      }
+    },
+    "hurricane-florence": {
+      "scenes": 10,
+      "before": {
+        "pixel_f1": 0.7876648226910924,
+        "polygon_precision": 0.6582278481012658,
+        "polygon_recall": 0.5842696629213483,
+        "polygon_f1": 0.619047619047619,
+        "ground_truth_polygons": 89,
+        "predicted_polygons": 79,
+        "matched_polygons": 52,
+        "mean_matched_iou": 0.674835585630857
+      },
+      "split_candidate": {
+        "pixel_f1": 0.7609688607546955,
+        "polygon_precision": 0.4631578947368421,
+        "polygon_recall": 0.4943820224719101,
+        "polygon_f1": 0.4782608695652174,
+        "ground_truth_polygons": 89,
+        "predicted_polygons": 95,
+        "matched_polygons": 44,
+        "mean_matched_iou": 0.6583396914330396
+      },
+      "after": {
+        "pixel_f1": 0.7876648226910924,
+        "polygon_precision": 0.6582278481012658,
+        "polygon_recall": 0.5842696629213483,
+        "polygon_f1": 0.619047619047619,
+        "ground_truth_polygons": 89,
+        "predicted_polygons": 79,
+        "matched_polygons": 52,
+        "mean_matched_iou": 0.674835585630857
+      }
+    },
+    "hurricane-harvey": {
+      "scenes": 10,
+      "before": {
+        "pixel_f1": 0.8150373685607918,
+        "polygon_precision": 0.5940224159402242,
+        "polygon_recall": 0.7077151335311572,
+        "polygon_f1": 0.6459038591740014,
+        "ground_truth_polygons": 674,
+        "predicted_polygons": 803,
+        "matched_polygons": 477,
+        "mean_matched_iou": 0.7113975027822098
+      },
+      "split_candidate": {
+        "pixel_f1": 0.7848896662205898,
+        "polygon_precision": 0.4190954773869347,
+        "polygon_recall": 0.6186943620178041,
+        "polygon_f1": 0.499700419412822,
+        "ground_truth_polygons": 674,
+        "predicted_polygons": 995,
+        "matched_polygons": 417,
+        "mean_matched_iou": 0.6940431271811469
+      },
+      "after": {
+        "pixel_f1": 0.8150373685607918,
+        "polygon_precision": 0.5940224159402242,
+        "polygon_recall": 0.7077151335311572,
+        "polygon_f1": 0.6459038591740014,
+        "ground_truth_polygons": 674,
+        "predicted_polygons": 803,
+        "matched_polygons": 477,
+        "mean_matched_iou": 0.7113975027822098
+      }
+    },
+    "hurricane-matthew": {
+      "scenes": 10,
+      "before": {
+        "pixel_f1": 0.6242347867329944,
+        "polygon_precision": 0.3055555555555556,
+        "polygon_recall": 0.3333333333333333,
+        "polygon_f1": 0.31884057971014496,
+        "ground_truth_polygons": 924,
+        "predicted_polygons": 1008,
+        "matched_polygons": 308,
+        "mean_matched_iou": 0.6399369967448247
+      },
+      "split_candidate": {
+        "pixel_f1": 0.6051129103373127,
+        "polygon_precision": 0.3203371970495258,
+        "polygon_recall": 0.329004329004329,
+        "polygon_f1": 0.32461292044847834,
+        "ground_truth_polygons": 924,
+        "predicted_polygons": 949,
+        "matched_polygons": 304,
+        "mean_matched_iou": 0.6359819448307941
+      },
+      "after": {
+        "pixel_f1": 0.6242347867329944,
+        "polygon_precision": 0.3055555555555556,
+        "polygon_recall": 0.3333333333333333,
+        "polygon_f1": 0.31884057971014496,
+        "ground_truth_polygons": 924,
+        "predicted_polygons": 1008,
+        "matched_polygons": 308,
+        "mean_matched_iou": 0.6399369967448247
+      }
+    },
+    "hurricane-michael": {
+      "scenes": 10,
+      "before": {
+        "pixel_f1": 0.8614188400636065,
+        "polygon_precision": 0.6786961583236322,
+        "polygon_recall": 0.718865598027127,
+        "polygon_f1": 0.6982035928143713,
+        "ground_truth_polygons": 811,
+        "predicted_polygons": 859,
+        "matched_polygons": 583,
+        "mean_matched_iou": 0.7385647280547467
+      },
+      "split_candidate": {
+        "pixel_f1": 0.8457481880992447,
+        "polygon_precision": 0.5482587064676617,
+        "polygon_recall": 0.6794081381011098,
+        "polygon_f1": 0.6068281938325991,
+        "ground_truth_polygons": 811,
+        "predicted_polygons": 1005,
+        "matched_polygons": 551,
+        "mean_matched_iou": 0.7265749159395803
+      },
+      "after": {
+        "pixel_f1": 0.8614188400636065,
+        "polygon_precision": 0.6786961583236322,
+        "polygon_recall": 0.718865598027127,
+        "polygon_f1": 0.6982035928143713,
+        "ground_truth_polygons": 811,
+        "predicted_polygons": 859,
+        "matched_polygons": 583,
+        "mean_matched_iou": 0.7385647280547467
+      }
+    },
+    "mexico-earthquake": {
+      "scenes": 10,
+      "before": {
+        "pixel_f1": 0.7864504977989973,
+        "polygon_precision": 0.3522577237919197,
+        "polygon_recall": 0.3914319248826291,
+        "polygon_f1": 0.37081306462821406,
+        "ground_truth_polygons": 3408,
+        "predicted_polygons": 3787,
+        "matched_polygons": 1334,
+        "mean_matched_iou": 0.6715877783530835
+      },
+      "split_candidate": {
+        "pixel_f1": 0.7546447586800087,
+        "polygon_precision": 0.3222713864306785,
+        "polygon_recall": 0.3846830985915493,
+        "polygon_f1": 0.3507223113964687,
+        "ground_truth_polygons": 3408,
+        "predicted_polygons": 4068,
+        "matched_polygons": 1311,
+        "mean_matched_iou": 0.6582724339720132
+      },
+      "after": {
+        "pixel_f1": 0.7864504977989973,
+        "polygon_precision": 0.3522577237919197,
+        "polygon_recall": 0.3914319248826291,
+        "polygon_f1": 0.37081306462821406,
+        "ground_truth_polygons": 3408,
+        "predicted_polygons": 3787,
+        "matched_polygons": 1334,
+        "mean_matched_iou": 0.6715877783530835
+      }
+    },
+    "midwest-flooding": {
+      "scenes": 10,
+      "before": {
+        "pixel_f1": 0.7220384083469006,
+        "polygon_precision": 0.3146853146853147,
+        "polygon_recall": 0.44554455445544555,
+        "polygon_f1": 0.3688524590163934,
+        "ground_truth_polygons": 101,
+        "predicted_polygons": 143,
+        "matched_polygons": 45,
+        "mean_matched_iou": 0.6841506454679701
+      },
+      "split_candidate": {
+        "pixel_f1": 0.7010610789121712,
+        "polygon_precision": 0.2684563758389262,
+        "polygon_recall": 0.39603960396039606,
+        "polygon_f1": 0.32,
+        "ground_truth_polygons": 101,
+        "predicted_polygons": 149,
+        "matched_polygons": 40,
+        "mean_matched_iou": 0.6710835665464401
+      },
+      "after": {
+        "pixel_f1": 0.7220384083469006,
+        "polygon_precision": 0.3146853146853147,
+        "polygon_recall": 0.44554455445544555,
+        "polygon_f1": 0.3688524590163934,
+        "ground_truth_polygons": 101,
+        "predicted_polygons": 143,
+        "matched_polygons": 45,
+        "mean_matched_iou": 0.6841506454679701
+      }
+    },
+    "palu-tsunami": {
+      "scenes": 10,
+      "before": {
+        "pixel_f1": 0.8019262859843554,
+        "polygon_precision": 0.4043655197928228,
+        "polygon_recall": 0.2921678695535953,
+        "polygon_f1": 0.3392302917442582,
+        "ground_truth_polygons": 3741,
+        "predicted_polygons": 2703,
+        "matched_polygons": 1093,
+        "mean_matched_iou": 0.6569984513799313
+      },
+      "split_candidate": {
+        "pixel_f1": 0.766997399036028,
+        "polygon_precision": 0.3830398850161696,
+        "polygon_recall": 0.28495054798182307,
+        "polygon_f1": 0.32679337829552424,
+        "ground_truth_polygons": 3741,
+        "predicted_polygons": 2783,
+        "matched_polygons": 1066,
+        "mean_matched_iou": 0.6438717452379373
+      },
+      "after": {
+        "pixel_f1": 0.8019262859843554,
+        "polygon_precision": 0.4043655197928228,
+        "polygon_recall": 0.2921678695535953,
+        "polygon_f1": 0.3392302917442582,
+        "ground_truth_polygons": 3741,
+        "predicted_polygons": 2703,
+        "matched_polygons": 1093,
+        "mean_matched_iou": 0.6569984513799313
+      }
+    },
+    "santa-rosa-wildfire": {
+      "scenes": 10,
+      "before": {
+        "pixel_f1": 0.8316621474988212,
+        "polygon_precision": 0.7378048780487805,
+        "polygon_recall": 0.8491228070175438,
+        "polygon_f1": 0.7895595432300163,
+        "ground_truth_polygons": 570,
+        "predicted_polygons": 656,
+        "matched_polygons": 484,
+        "mean_matched_iou": 0.7379280486382729
+      },
+      "split_candidate": {
+        "pixel_f1": 0.8178305680998449,
+        "polygon_precision": 0.6308345120226309,
+        "polygon_recall": 0.7824561403508772,
+        "polygon_f1": 0.6985121378230227,
+        "ground_truth_polygons": 570,
+        "predicted_polygons": 707,
+        "matched_polygons": 446,
+        "mean_matched_iou": 0.7276960603324821
+      },
+      "after": {
+        "pixel_f1": 0.8316621474988212,
+        "polygon_precision": 0.7378048780487805,
+        "polygon_recall": 0.8491228070175438,
+        "polygon_f1": 0.7895595432300163,
+        "ground_truth_polygons": 570,
+        "predicted_polygons": 656,
+        "matched_polygons": 484,
+        "mean_matched_iou": 0.7379280486382729
+      }
+    },
+    "socal-fire": {
+      "scenes": 10,
+      "before": {
+        "pixel_f1": 0.6657726148297828,
+        "polygon_precision": 0.3157894736842105,
+        "polygon_recall": 0.6741573033707865,
+        "polygon_f1": 0.4301075268817204,
+        "ground_truth_polygons": 89,
+        "predicted_polygons": 190,
+        "matched_polygons": 60,
+        "mean_matched_iou": 0.7035644441843033
+      },
+      "split_candidate": {
+        "pixel_f1": 0.66486856516977,
+        "polygon_precision": 0.35714285714285715,
+        "polygon_recall": 0.6741573033707865,
+        "polygon_f1": 0.4669260700389105,
+        "ground_truth_polygons": 89,
+        "predicted_polygons": 168,
+        "matched_polygons": 60,
+        "mean_matched_iou": 0.7053156733512879
+      },
+      "after": {
+        "pixel_f1": 0.6657726148297828,
+        "polygon_precision": 0.3157894736842105,
+        "polygon_recall": 0.6741573033707865,
+        "polygon_f1": 0.4301075268817204,
+        "ground_truth_polygons": 89,
+        "predicted_polygons": 190,
+        "matched_polygons": 60,
+        "mean_matched_iou": 0.7035644441843033
+      }
+    }
+  },
+  "postprocess_timing": {
+    "8": {
+      "mean_split_postprocess_seconds_per_scene": 0.039555713974355006,
+      "mean_baseline_postprocess_seconds_per_scene": 0.011084294626339069,
+      "mean_extra_seconds_per_scene": 0.028471419348015937
+    },
+    "12": {
+      "mean_split_postprocess_seconds_per_scene": 0.0398266118280189,
+      "mean_baseline_postprocess_seconds_per_scene": 0.011084294626339069,
+      "mean_extra_seconds_per_scene": 0.028742317201679832
+    },
+    "16": {
+      "mean_split_postprocess_seconds_per_scene": 0.03987600967182868,
+      "mean_baseline_postprocess_seconds_per_scene": 0.011084294626339069,
+      "mean_extra_seconds_per_scene": 0.02879171504548961
+    }
+  },
+  "scene_timing": [
+    {
+      "scene": "guatemala-volcano_00000013",
+      "event": "guatemala-volcano",
+      "baseline_postprocess_seconds": 0.019774700049310923,
+      "distance_8_seconds": 0.009867199987638742,
+      "distance_12_seconds": 0.01116840000031516,
+      "distance_16_seconds": 0.010293399973306805
+    },
+    {
+      "scene": "guatemala-volcano_00000018",
+      "event": "guatemala-volcano",
+      "baseline_postprocess_seconds": 0.002198199974372983,
+      "distance_8_seconds": 0.009682800038717687,
+      "distance_12_seconds": 0.007351799984462559,
+      "distance_16_seconds": 0.006113599985837936
+    },
+    {
+      "scene": "guatemala-volcano_00000024",
+      "event": "guatemala-volcano",
+      "baseline_postprocess_seconds": 0.00361810001777485,
+      "distance_8_seconds": 0.015649700013455003,
+      "distance_12_seconds": 0.01289440004620701,
+      "distance_16_seconds": 0.010161700018215925
+    },
+    {
+      "scene": "hurricane-florence_00000044",
+      "event": "hurricane-florence",
+      "baseline_postprocess_seconds": 0.0017795999883674085,
+      "distance_8_seconds": 0.004946299945004284,
+      "distance_12_seconds": 0.00361810001777485,
+      "distance_16_seconds": 0.004092600021976978
+    },
+    {
+      "scene": "hurricane-florence_00000156",
+      "event": "hurricane-florence",
+      "baseline_postprocess_seconds": 0.0016585999983362854,
+      "distance_8_seconds": 0.004253200022503734,
+      "distance_12_seconds": 0.0037015999550931156,
+      "distance_16_seconds": 0.0043249999871477485
+    },
+    {
+      "scene": "hurricane-florence_00000164",
+      "event": "hurricane-florence",
+      "baseline_postprocess_seconds": 0.0022146999835968018,
+      "distance_8_seconds": 0.006512499996460974,
+      "distance_12_seconds": 0.008464000013191253,
+      "distance_16_seconds": 0.007227799971587956
+    },
+    {
+      "scene": "hurricane-florence_00000256",
+      "event": "hurricane-florence",
+      "baseline_postprocess_seconds": 0.0023737000301480293,
+      "distance_8_seconds": 0.007477200007997453,
+      "distance_12_seconds": 0.00772210001014173,
+      "distance_16_seconds": 0.006947099987883121
+    },
+    {
+      "scene": "hurricane-florence_00000275",
+      "event": "hurricane-florence",
+      "baseline_postprocess_seconds": 0.001830899971537292,
+      "distance_8_seconds": 0.004682699975091964,
+      "distance_12_seconds": 0.004223800031468272,
+      "distance_16_seconds": 0.0038858999614603817
+    },
+    {
+      "scene": "hurricane-florence_00000325",
+      "event": "hurricane-florence",
+      "baseline_postprocess_seconds": 0.003411700017750263,
+      "distance_8_seconds": 0.015525499999057502,
+      "distance_12_seconds": 0.01641019998351112,
+      "distance_16_seconds": 0.014062099973671138
+    },
+    {
+      "scene": "hurricane-florence_00000419",
+      "event": "hurricane-florence",
+      "baseline_postprocess_seconds": 0.002009799994993955,
+      "distance_8_seconds": 0.005321500007994473,
+      "distance_12_seconds": 0.004665300017222762,
+      "distance_16_seconds": 0.004589000018313527
+    },
+    {
+      "scene": "hurricane-florence_00000431",
+      "event": "hurricane-florence",
+      "baseline_postprocess_seconds": 0.0017073999624699354,
+      "distance_8_seconds": 0.003431499993894249,
+      "distance_12_seconds": 0.003390899975784123,
+      "distance_16_seconds": 0.0031484999926760793
+    },
+    {
+      "scene": "hurricane-florence_00000531",
+      "event": "hurricane-florence",
+      "baseline_postprocess_seconds": 0.0017222000169567764,
+      "distance_8_seconds": 0.004525199998170137,
+      "distance_12_seconds": 0.003207899979315698,
+      "distance_16_seconds": 0.003680699970573187
+    },
+    {
+      "scene": "hurricane-florence_00000533",
+      "event": "hurricane-florence",
+      "baseline_postprocess_seconds": 0.0017006000271067023,
+      "distance_8_seconds": 0.004130900022573769,
+      "distance_12_seconds": 0.003403299953788519,
+      "distance_16_seconds": 0.003998999949544668
+    },
+    {
+      "scene": "hurricane-harvey_00000000",
+      "event": "hurricane-harvey",
+      "baseline_postprocess_seconds": 0.004777699999976903,
+      "distance_8_seconds": 0.019954699964728206,
+      "distance_12_seconds": 0.01904619997367263,
+      "distance_16_seconds": 0.017207900003995746
+    },
+    {
+      "scene": "hurricane-harvey_00000071",
+      "event": "hurricane-harvey",
+      "baseline_postprocess_seconds": 0.0026108999736607075,
+      "distance_8_seconds": 0.008187100000213832,
+      "distance_12_seconds": 0.008734899980481714,
+      "distance_16_seconds": 0.008329099975526333
+    },
+    {
+      "scene": "hurricane-harvey_00000142",
+      "event": "hurricane-harvey",
+      "baseline_postprocess_seconds": 0.023323800007347018,
+      "distance_8_seconds": 0.10696309997001663,
+      "distance_12_seconds": 0.11077219998696819,
+      "distance_16_seconds": 0.13461090001510456
+    },
+    {
+      "scene": "hurricane-harvey_00000212",
+      "event": "hurricane-harvey",
+      "baseline_postprocess_seconds": 0.002822800015565008,
+      "distance_8_seconds": 0.009824700013268739,
+      "distance_12_seconds": 0.008696499979123473,
+      "distance_16_seconds": 0.009297299955505878
+    },
+    {
+      "scene": "hurricane-harvey_00000231",
+      "event": "hurricane-harvey",
+      "baseline_postprocess_seconds": 0.009590300032868981,
+      "distance_8_seconds": 0.06518159998813644,
+      "distance_12_seconds": 0.07552000001305714,
+      "distance_16_seconds": 0.08605629997327924
+    },
+    {
+      "scene": "hurricane-harvey_00000284",
+      "event": "hurricane-harvey",
+      "baseline_postprocess_seconds": 0.008541999966837466,
+      "distance_8_seconds": 0.042720100027509034,
+      "distance_12_seconds": 0.04460399999516085,
+      "distance_16_seconds": 0.0536324999993667
+    },
+    {
+      "scene": "hurricane-harvey_00000319",
+      "event": "hurricane-harvey",
+      "baseline_postprocess_seconds": 0.0032685999758541584,
+      "distance_8_seconds": 0.006913399964105338,
+      "distance_12_seconds": 0.0059429999673739076,
+      "distance_16_seconds": 0.006082199979573488
+    },
+    {
+      "scene": "hurricane-harvey_00000337",
+      "event": "hurricane-harvey",
+      "baseline_postprocess_seconds": 0.001720600004773587,
+      "distance_8_seconds": 0.003847000014502555,
+      "distance_12_seconds": 0.0034801000147126615,
+      "distance_16_seconds": 0.0036557000130414963
+    },
+    {
+      "scene": "hurricane-harvey_00000354",
+      "event": "hurricane-harvey",
+      "baseline_postprocess_seconds": 0.0036831999896094203,
+      "distance_8_seconds": 0.014150100003462285,
+      "distance_12_seconds": 0.0132232999894768,
+      "distance_16_seconds": 0.014019199996255338
+    },
+    {
+      "scene": "hurricane-harvey_00000435",
+      "event": "hurricane-harvey",
+      "baseline_postprocess_seconds": 0.01471820002188906,
+      "distance_8_seconds": 0.09713839995674789,
+      "distance_12_seconds": 0.10445609997259453,
+      "distance_16_seconds": 0.12724569998681545
+    },
+    {
+      "scene": "hurricane-matthew_00000044",
+      "event": "hurricane-matthew",
+      "baseline_postprocess_seconds": 0.013707400008570403,
+      "distance_8_seconds": 0.07439119997434318,
+      "distance_12_seconds": 0.08709909999743104,
+      "distance_16_seconds": 0.07353880000300705
+    },
+    {
+      "scene": "hurricane-matthew_00000050",
+      "event": "hurricane-matthew",
+      "baseline_postprocess_seconds": 0.0025958999758586287,
+      "distance_8_seconds": 0.0049576000310480595,
+      "distance_12_seconds": 0.0030639999895356596,
+      "distance_16_seconds": 0.0029341999907046556
+    },
+    {
+      "scene": "hurricane-matthew_00000082",
+      "event": "hurricane-matthew",
+      "baseline_postprocess_seconds": 0.006107399996835738,
+      "distance_8_seconds": 0.020895399968139827,
+      "distance_12_seconds": 0.01762690005125478,
+      "distance_16_seconds": 0.013572100026067346
+    },
+    {
+      "scene": "hurricane-matthew_00000102",
+      "event": "hurricane-matthew",
+      "baseline_postprocess_seconds": 0.00345209997612983,
+      "distance_8_seconds": 0.010367300012148917,
+      "distance_12_seconds": 0.00699180003721267,
+      "distance_16_seconds": 0.007765299989841878
+    },
+    {
+      "scene": "hurricane-matthew_00000171",
+      "event": "hurricane-matthew",
+      "baseline_postprocess_seconds": 0.0026113000349141657,
+      "distance_8_seconds": 0.005857600015588105,
+      "distance_12_seconds": 0.005302900040987879,
+      "distance_16_seconds": 0.004547899996396154
+    },
+    {
+      "scene": "hurricane-matthew_00000231",
+      "event": "hurricane-matthew",
+      "baseline_postprocess_seconds": 0.0026249000220559537,
+      "distance_8_seconds": 0.0059424000210128725,
+      "distance_12_seconds": 0.005119500041473657,
+      "distance_16_seconds": 0.004380099999252707
+    },
+    {
+      "scene": "hurricane-matthew_00000233",
+      "event": "hurricane-matthew",
+      "baseline_postprocess_seconds": 0.002145899983588606,
+      "distance_8_seconds": 0.004544399969745427,
+      "distance_12_seconds": 0.004165199992712587,
+      "distance_16_seconds": 0.004152100009378046
+    },
+    {
+      "scene": "hurricane-matthew_00000368",
+      "event": "hurricane-matthew",
+      "baseline_postprocess_seconds": 0.020359200017992407,
+      "distance_8_seconds": 0.08169459999771789,
+      "distance_12_seconds": 0.06961410003714263,
+      "distance_16_seconds": 0.059523999982047826
+    },
+    {
+      "scene": "hurricane-matthew_00000388",
+      "event": "hurricane-matthew",
+      "baseline_postprocess_seconds": 0.002116899995598942,
+      "distance_8_seconds": 0.0034891999675892293,
+      "distance_12_seconds": 0.0029490000451914966,
+      "distance_16_seconds": 0.003118900000117719
+    },
+    {
+      "scene": "hurricane-matthew_00000392",
+      "event": "hurricane-matthew",
+      "baseline_postprocess_seconds": 0.002644799998961389,
+      "distance_8_seconds": 0.007209200004581362,
+      "distance_12_seconds": 0.0058472000528126955,
+      "distance_16_seconds": 0.00491600000532344
+    },
+    {
+      "scene": "hurricane-michael_00000146",
+      "event": "hurricane-michael",
+      "baseline_postprocess_seconds": 0.00971780001418665,
+      "distance_8_seconds": 0.06332820001989603,
+      "distance_12_seconds": 0.06223660003161058,
+      "distance_16_seconds": 0.08662429999094456
+    },
+    {
+      "scene": "hurricane-michael_00000183",
+      "event": "hurricane-michael",
+      "baseline_postprocess_seconds": 0.005005699989851564,
+      "distance_8_seconds": 0.03572469996288419,
+      "distance_12_seconds": 0.034593300020787865,
+      "distance_16_seconds": 0.03308969998033717
+    },
+    {
+      "scene": "hurricane-michael_00000225",
+      "event": "hurricane-michael",
+      "baseline_postprocess_seconds": 0.004109599976800382,
+      "distance_8_seconds": 0.01742980000562966,
+      "distance_12_seconds": 0.02096930000698194,
+      "distance_16_seconds": 0.01894809998339042
+    },
+    {
+      "scene": "hurricane-michael_00000249",
+      "event": "hurricane-michael",
+      "baseline_postprocess_seconds": 0.005914100038353354,
+      "distance_8_seconds": 0.0314607999753207,
+      "distance_12_seconds": 0.030657999974209815,
+      "distance_16_seconds": 0.034203500021249056
+    },
+    {
+      "scene": "hurricane-michael_00000344",
+      "event": "hurricane-michael",
+      "baseline_postprocess_seconds": 0.004750800027977675,
+      "distance_8_seconds": 0.012536399997770786,
+      "distance_12_seconds": 0.010392399970442057,
+      "distance_16_seconds": 0.010679200000595301
+    },
+    {
+      "scene": "hurricane-michael_00000444",
+      "event": "hurricane-michael",
+      "baseline_postprocess_seconds": 0.008264000003691763,
+      "distance_8_seconds": 0.04018540005199611,
+      "distance_12_seconds": 0.043791100033558905,
+      "distance_16_seconds": 0.04770279995864257
+    },
+    {
+      "scene": "hurricane-michael_00000474",
+      "event": "hurricane-michael",
+      "baseline_postprocess_seconds": 0.009343199955765158,
+      "distance_8_seconds": 0.050991800031624734,
+      "distance_12_seconds": 0.05640520004089922,
+      "distance_16_seconds": 0.057224599993787706
+    },
+    {
+      "scene": "hurricane-michael_00000494",
+      "event": "hurricane-michael",
+      "baseline_postprocess_seconds": 0.008034999947994947,
+      "distance_8_seconds": 0.03829319996293634,
+      "distance_12_seconds": 0.038888500013854355,
+      "distance_16_seconds": 0.04783679998945445
+    },
+    {
+      "scene": "hurricane-michael_00000505",
+      "event": "hurricane-michael",
+      "baseline_postprocess_seconds": 0.007502200023736805,
+      "distance_8_seconds": 0.03675269999075681,
+      "distance_12_seconds": 0.036514999985229224,
+      "distance_16_seconds": 0.04723969998303801
+    },
+    {
+      "scene": "hurricane-michael_00000524",
+      "event": "hurricane-michael",
+      "baseline_postprocess_seconds": 0.012300500005949289,
+      "distance_8_seconds": 0.054784499981906265,
+      "distance_12_seconds": 0.05910090001998469,
+      "distance_16_seconds": 0.0728825000114739
+    },
+    {
+      "scene": "mexico-earthquake_00000011",
+      "event": "mexico-earthquake",
+      "baseline_postprocess_seconds": 0.016824099991936237,
+      "distance_8_seconds": 0.06800789997214451,
+      "distance_12_seconds": 0.06673720001708716,
+      "distance_16_seconds": 0.07364809996215627
+    },
+    {
+      "scene": "mexico-earthquake_00000017",
+      "event": "mexico-earthquake",
+      "baseline_postprocess_seconds": 0.02644650003639981,
+      "distance_8_seconds": 0.16436609998345375,
+      "distance_12_seconds": 0.17595000000437722,
+      "distance_16_seconds": 0.18460909998975694
+    },
+    {
+      "scene": "mexico-earthquake_00000023",
+      "event": "mexico-earthquake",
+      "baseline_postprocess_seconds": 0.02685270004440099,
+      "distance_8_seconds": 0.15099749999353662,
+      "distance_12_seconds": 0.1624617000343278,
+      "distance_16_seconds": 0.16121639998164028
+    },
+    {
+      "scene": "mexico-earthquake_00000031",
+      "event": "mexico-earthquake",
+      "baseline_postprocess_seconds": 0.0035869000130333006,
+      "distance_8_seconds": 0.010637699975632131,
+      "distance_12_seconds": 0.007135000021662563,
+      "distance_16_seconds": 0.006305599992629141
+    },
+    {
+      "scene": "mexico-earthquake_00000047",
+      "event": "mexico-earthquake",
+      "baseline_postprocess_seconds": 0.020791699993424118,
+      "distance_8_seconds": 0.10302340000635013,
+      "distance_12_seconds": 0.10848999995505437,
+      "distance_16_seconds": 0.09992529998999089
+    },
+    {
+      "scene": "mexico-earthquake_00000083",
+      "event": "mexico-earthquake",
+      "baseline_postprocess_seconds": 0.041844299994409084,
+      "distance_8_seconds": 0.21160059998510405,
+      "distance_12_seconds": 0.21432769997045398,
+      "distance_16_seconds": 0.150179999996908
+    },
+    {
+      "scene": "mexico-earthquake_00000088",
+      "event": "mexico-earthquake",
+      "baseline_postprocess_seconds": 0.03154080000240356,
+      "distance_8_seconds": 0.1453355000121519,
+      "distance_12_seconds": 0.15610979998018593,
+      "distance_16_seconds": 0.15952970000216737
+    },
+    {
+      "scene": "mexico-earthquake_00000089",
+      "event": "mexico-earthquake",
+      "baseline_postprocess_seconds": 0.027672900003381073,
+      "distance_8_seconds": 0.14029889996163547,
+      "distance_12_seconds": 0.16355890000704676,
+      "distance_16_seconds": 0.1820718999952078
+    },
+    {
+      "scene": "mexico-earthquake_00000151",
+      "event": "mexico-earthquake",
+      "baseline_postprocess_seconds": 0.03125920001184568,
+      "distance_8_seconds": 0.18012959999032319,
+      "distance_12_seconds": 0.17564889998175204,
+      "distance_16_seconds": 0.17429340002126992
+    },
+    {
+      "scene": "mexico-earthquake_00000185",
+      "event": "mexico-earthquake",
+      "baseline_postprocess_seconds": 0.03087799996137619,
+      "distance_8_seconds": 0.18004380003549159,
+      "distance_12_seconds": 0.16111869999440387,
+      "distance_16_seconds": 0.1319262000033632
+    },
+    {
+      "scene": "midwest-flooding_00000140",
+      "event": "midwest-flooding",
+      "baseline_postprocess_seconds": 0.00412769999820739,
+      "distance_8_seconds": 0.009120200003962964,
+      "distance_12_seconds": 0.00699770002393052,
+      "distance_16_seconds": 0.007079600007273257
+    },
+    {
+      "scene": "midwest-flooding_00000156",
+      "event": "midwest-flooding",
+      "baseline_postprocess_seconds": 0.0017323000356554985,
+      "distance_8_seconds": 0.0034195000189356506,
+      "distance_12_seconds": 0.002854099962860346,
+      "distance_16_seconds": 0.002838799962773919
+    },
+    {
+      "scene": "midwest-flooding_00000162",
+      "event": "midwest-flooding",
+      "baseline_postprocess_seconds": 0.0016042999923229218,
+      "distance_8_seconds": 0.005694599996786565,
+      "distance_12_seconds": 0.005423799972049892,
+      "distance_16_seconds": 0.005754400044679642
+    },
+    {
+      "scene": "midwest-flooding_00000202",
+      "event": "midwest-flooding",
+      "baseline_postprocess_seconds": 0.0015771000180393457,
+      "distance_8_seconds": 0.0035650000208988786,
+      "distance_12_seconds": 0.0035408000112511218,
+      "distance_16_seconds": 0.0029900000081397593
+    },
+    {
+      "scene": "midwest-flooding_00000204",
+      "event": "midwest-flooding",
+      "baseline_postprocess_seconds": 0.0020189000060781837,
+      "distance_8_seconds": 0.0066353000001981854,
+      "distance_12_seconds": 0.006408899964299053,
+      "distance_16_seconds": 0.005455699982121587
+    },
+    {
+      "scene": "midwest-flooding_00000206",
+      "event": "midwest-flooding",
+      "baseline_postprocess_seconds": 0.0026162999565713108,
+      "distance_8_seconds": 0.010320100001990795,
+      "distance_12_seconds": 0.01011029997607693,
+      "distance_16_seconds": 0.010478199983481318
+    },
+    {
+      "scene": "midwest-flooding_00000270",
+      "event": "midwest-flooding",
+      "baseline_postprocess_seconds": 0.004840700014028698,
+      "distance_8_seconds": 0.014144400018267334,
+      "distance_12_seconds": 0.009807800000999123,
+      "distance_16_seconds": 0.00913689995650202
+    },
+    {
+      "scene": "midwest-flooding_00000329",
+      "event": "midwest-flooding",
+      "baseline_postprocess_seconds": 0.0015137000009417534,
+      "distance_8_seconds": 0.003654100000858307,
+      "distance_12_seconds": 0.0032610000343993306,
+      "distance_16_seconds": 0.00312180002219975
+    },
+    {
+      "scene": "midwest-flooding_00000394",
+      "event": "midwest-flooding",
+      "baseline_postprocess_seconds": 0.002508100005798042,
+      "distance_8_seconds": 0.006226800032891333,
+      "distance_12_seconds": 0.006120100035332143,
+      "distance_16_seconds": 0.005021799996029586
+    },
+    {
+      "scene": "midwest-flooding_00000442",
+      "event": "midwest-flooding",
+      "baseline_postprocess_seconds": 0.002426200022455305,
+      "distance_8_seconds": 0.008466599974781275,
+      "distance_12_seconds": 0.007259000034537166,
+      "distance_16_seconds": 0.00794430001405999
+    },
+    {
+      "scene": "palu-tsunami_00000019",
+      "event": "palu-tsunami",
+      "baseline_postprocess_seconds": 0.011501399974804372,
+      "distance_8_seconds": 0.058979099965654314,
+      "distance_12_seconds": 0.06498650001594797,
+      "distance_16_seconds": 0.06505149998702109
+    },
+    {
+      "scene": "palu-tsunami_00000047",
+      "event": "palu-tsunami",
+      "baseline_postprocess_seconds": 0.014460800040978938,
+      "distance_8_seconds": 0.07053649995941669,
+      "distance_12_seconds": 0.058506199973635375,
+      "distance_16_seconds": 0.058153600024525076
+    },
+    {
+      "scene": "palu-tsunami_00000057",
+      "event": "palu-tsunami",
+      "baseline_postprocess_seconds": 0.007634199981112033,
+      "distance_8_seconds": 0.03478210000321269,
+      "distance_12_seconds": 0.033074399980250746,
+      "distance_16_seconds": 0.03189630003180355
+    },
+    {
+      "scene": "palu-tsunami_00000073",
+      "event": "palu-tsunami",
+      "baseline_postprocess_seconds": 0.00851790001615882,
+      "distance_8_seconds": 0.040629299997817725,
+      "distance_12_seconds": 0.04127360001439229,
+      "distance_16_seconds": 0.04100169998127967
+    },
+    {
+      "scene": "palu-tsunami_00000110",
+      "event": "palu-tsunami",
+      "baseline_postprocess_seconds": 0.002467599988449365,
+      "distance_8_seconds": 0.006109400012064725,
+      "distance_12_seconds": 0.005875699978787452,
+      "distance_16_seconds": 0.005403699993621558
+    },
+    {
+      "scene": "palu-tsunami_00000137",
+      "event": "palu-tsunami",
+      "baseline_postprocess_seconds": 0.059355399978812784,
+      "distance_8_seconds": 0.3235269000288099,
+      "distance_12_seconds": 0.31879750004736707,
+      "distance_16_seconds": 0.30478969996329397
+    },
+    {
+      "scene": "palu-tsunami_00000171",
+      "event": "palu-tsunami",
+      "baseline_postprocess_seconds": 0.007830600021407008,
+      "distance_8_seconds": 0.04469840001547709,
+      "distance_12_seconds": 0.02849429997149855,
+      "distance_16_seconds": 0.02590280002914369
+    },
+    {
+      "scene": "palu-tsunami_00000175",
+      "event": "palu-tsunami",
+      "baseline_postprocess_seconds": 0.266808399988804,
+      "distance_8_seconds": 0.1331580999540165,
+      "distance_12_seconds": 0.128021499956958,
+      "distance_16_seconds": 0.12183839996578172
+    },
+    {
+      "scene": "palu-tsunami_00000182",
+      "event": "palu-tsunami",
+      "baseline_postprocess_seconds": 0.019544299982953817,
+      "distance_8_seconds": 0.09213269996689633,
+      "distance_12_seconds": 0.09467240003868937,
+      "distance_16_seconds": 0.07968500000424683
+    },
+    {
+      "scene": "palu-tsunami_00000191",
+      "event": "palu-tsunami",
+      "baseline_postprocess_seconds": 0.007460799999535084,
+      "distance_8_seconds": 0.029626799980178475,
+      "distance_12_seconds": 0.027903700014576316,
+      "distance_16_seconds": 0.022962299990467727
+    },
+    {
+      "scene": "santa-rosa-wildfire_00000023",
+      "event": "santa-rosa-wildfire",
+      "baseline_postprocess_seconds": 0.003515999997034669,
+      "distance_8_seconds": 0.007921100012026727,
+      "distance_12_seconds": 0.008567200042307377,
+      "distance_16_seconds": 0.0089725999860093
+    },
+    {
+      "scene": "santa-rosa-wildfire_00000091",
+      "event": "santa-rosa-wildfire",
+      "baseline_postprocess_seconds": 0.0016690000193193555,
+      "distance_8_seconds": 0.0051463000127114356,
+      "distance_12_seconds": 0.0055389999761246145,
+      "distance_16_seconds": 0.0052903000032529235
+    },
+    {
+      "scene": "santa-rosa-wildfire_00000109",
+      "event": "santa-rosa-wildfire",
+      "baseline_postprocess_seconds": 0.0019963000086136162,
+      "distance_8_seconds": 0.006195799971465021,
+      "distance_12_seconds": 0.006651400006376207,
+      "distance_16_seconds": 0.00730719999410212
+    },
+    {
+      "scene": "santa-rosa-wildfire_00000135",
+      "event": "santa-rosa-wildfire",
+      "baseline_postprocess_seconds": 0.004640800005290657,
+      "distance_8_seconds": 0.01737609994597733,
+      "distance_12_seconds": 0.016877399990335107,
+      "distance_16_seconds": 0.019887199974618852
+    },
+    {
+      "scene": "santa-rosa-wildfire_00000161",
+      "event": "santa-rosa-wildfire",
+      "baseline_postprocess_seconds": 0.019224400050006807,
+      "distance_8_seconds": 0.10560599999735132,
+      "distance_12_seconds": 0.12451219995273277,
+      "distance_16_seconds": 0.1329740000073798
+    },
+    {
+      "scene": "santa-rosa-wildfire_00000170",
+      "event": "santa-rosa-wildfire",
+      "baseline_postprocess_seconds": 0.004462500044610351,
+      "distance_8_seconds": 0.01420870004221797,
+      "distance_12_seconds": 0.012201300007291138,
+      "distance_16_seconds": 0.013567399990279227
+    },
+    {
+      "scene": "santa-rosa-wildfire_00000173",
+      "event": "santa-rosa-wildfire",
+      "baseline_postprocess_seconds": 0.013603599974885583,
+      "distance_8_seconds": 0.06979280000086874,
+      "distance_12_seconds": 0.07045010000001639,
+      "distance_16_seconds": 0.07860129995970055
+    },
+    {
+      "scene": "santa-rosa-wildfire_00000272",
+      "event": "santa-rosa-wildfire",
+      "baseline_postprocess_seconds": 0.0029429999995045364,
+      "distance_8_seconds": 0.008618899970315397,
+      "distance_12_seconds": 0.008040099986828864,
+      "distance_16_seconds": 0.00836370000615716
+    },
+    {
+      "scene": "santa-rosa-wildfire_00000324",
+      "event": "santa-rosa-wildfire",
+      "baseline_postprocess_seconds": 0.00298839999595657,
+      "distance_8_seconds": 0.009034099988639355,
+      "distance_12_seconds": 0.010361999971792102,
+      "distance_16_seconds": 0.010445100022479892
+    },
+    {
+      "scene": "santa-rosa-wildfire_00000333",
+      "event": "santa-rosa-wildfire",
+      "baseline_postprocess_seconds": 0.005937800044193864,
+      "distance_8_seconds": 0.02117080002790317,
+      "distance_12_seconds": 0.022835600015241653,
+      "distance_16_seconds": 0.02263889997266233
+    },
+    {
+      "scene": "socal-fire_00000010",
+      "event": "socal-fire",
+      "baseline_postprocess_seconds": 0.005606099963188171,
+      "distance_8_seconds": 0.02071269997395575,
+      "distance_12_seconds": 0.017994900001212955,
+      "distance_16_seconds": 0.016353300015907735
+    },
+    {
+      "scene": "socal-fire_00000057",
+      "event": "socal-fire",
+      "baseline_postprocess_seconds": 0.0016788000357337296,
+      "distance_8_seconds": 0.0030249000410549343,
+      "distance_12_seconds": 0.003512500028591603,
+      "distance_16_seconds": 0.003186299989465624
+    },
+    {
+      "scene": "socal-fire_00000156",
+      "event": "socal-fire",
+      "baseline_postprocess_seconds": 0.0070386999868787825,
+      "distance_8_seconds": 0.021961099992040545,
+      "distance_12_seconds": 0.024160799977835268,
+      "distance_16_seconds": 0.030600099998991936
+    },
+    {
+      "scene": "socal-fire_00000220",
+      "event": "socal-fire",
+      "baseline_postprocess_seconds": 0.0030165999778546393,
+      "distance_8_seconds": 0.00855769996996969,
+      "distance_12_seconds": 0.006829900026787072,
+      "distance_16_seconds": 0.007011600013356656
+    },
+    {
+      "scene": "socal-fire_00000247",
+      "event": "socal-fire",
+      "baseline_postprocess_seconds": 0.0014586999895982444,
+      "distance_8_seconds": 0.0035154999932274222,
+      "distance_12_seconds": 0.0035630999482236803,
+      "distance_16_seconds": 0.002968300017528236
+    },
+    {
+      "scene": "socal-fire_00000331",
+      "event": "socal-fire",
+      "baseline_postprocess_seconds": 0.0013038000324741006,
+      "distance_8_seconds": 0.003604499972425401,
+      "distance_12_seconds": 0.00276899995515123,
+      "distance_16_seconds": 0.002893500030040741
+    },
+    {
+      "scene": "socal-fire_00000436",
+      "event": "socal-fire",
+      "baseline_postprocess_seconds": 0.0028735999949276447,
+      "distance_8_seconds": 0.009280600002966821,
+      "distance_12_seconds": 0.00810429995181039,
+      "distance_16_seconds": 0.009623999998439103
+    },
+    {
+      "scene": "socal-fire_00000994",
+      "event": "socal-fire",
+      "baseline_postprocess_seconds": 0.0014387000119313598,
+      "distance_8_seconds": 0.004161000018939376,
+      "distance_12_seconds": 0.0027348999865353107,
+      "distance_16_seconds": 0.003637599991634488
+    },
+    {
+      "scene": "socal-fire_00001110",
+      "event": "socal-fire",
+      "baseline_postprocess_seconds": 0.001444699999410659,
+      "distance_8_seconds": 0.003184499975759536,
+      "distance_12_seconds": 0.004473300010431558,
+      "distance_16_seconds": 0.003772500029299408
+    },
+    {
+      "scene": "socal-fire_00001167",
+      "event": "socal-fire",
+      "baseline_postprocess_seconds": 0.0013871000264771283,
+      "distance_8_seconds": 0.004018599982373416,
+      "distance_12_seconds": 0.002740599971730262,
+      "distance_16_seconds": 0.0026179999695159495
+    }
+  ],
+  "unchanged_hashes": {
+    "before": {
+      "best_model.pth": "738e4f4638f4a8c4c3d725873f0b4bfec770e921bae40ef66224da5aab86ef8f",
+      "test_results.json": "4ef79f40082da4e30743cbbac2f5caa2959bc9e5b7c996313d2e190c35c25f8e",
+      "detector_weights/xview2_localization.h5": "86028c20806c554d42dd5da5f2ed76912e5673da667c250ed3b0dde900925b52"
+    },
+    "after": {
+      "best_model.pth": "738e4f4638f4a8c4c3d725873f0b4bfec770e921bae40ef66224da5aab86ef8f",
+      "test_results.json": "4ef79f40082da4e30743cbbac2f5caa2959bc9e5b7c996313d2e190c35c25f8e",
+      "detector_weights/xview2_localization.h5": "86028c20806c554d42dd5da5f2ed76912e5673da667c250ed3b0dde900925b52"
+    },
+    "matched": true
+  }
+}

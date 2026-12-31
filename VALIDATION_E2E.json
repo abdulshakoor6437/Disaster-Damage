@@ -1,0 +1,1335 @@
+{
+  "evaluation_only": true,
+  "training_performed": false,
+  "dataset": {
+    "source": "outputs/val_split.json",
+    "available_scenes": 420,
+    "evaluated_scenes": 93,
+    "sample_selection": "Projected full-validation detector time was 127.4 minutes, above 90 minutes. Used a unique, event-balanced sample of 93 scenes: 10 per event where available, and all 3 Guatemala-volcano scenes (that event has only 3 validation scenes).",
+    "event_counts_available": {
+      "hurricane-florence": 48,
+      "socal-fire": 123,
+      "hurricane-harvey": 48,
+      "palu-tsunami": 17,
+      "midwest-flooding": 42,
+      "hurricane-matthew": 36,
+      "hurricane-michael": 51,
+      "mexico-earthquake": 18,
+      "santa-rosa-wildfire": 34,
+      "guatemala-volcano": 3
+    },
+    "event_counts_evaluated": {
+      "guatemala-volcano": 3,
+      "hurricane-florence": 10,
+      "hurricane-harvey": 10,
+      "hurricane-matthew": 10,
+      "hurricane-michael": 10,
+      "mexico-earthquake": 10,
+      "midwest-flooding": 10,
+      "palu-tsunami": 10,
+      "santa-rosa-wildfire": 10,
+      "socal-fire": 10
+    }
+  },
+  "speed": {
+    "device": "CPU",
+    "timed_scenes": [
+      {
+        "scene": "guatemala-volcano_00000013",
+        "seconds": 18.750011899974197,
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "scene": "guatemala-volcano_00000018",
+        "seconds": 18.050401000014972,
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "scene": "guatemala-volcano_00000024",
+        "seconds": 18.7807741999859,
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "scene": "hurricane-florence_00000044",
+        "seconds": 17.21424079994904,
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "scene": "hurricane-florence_00000156",
+        "seconds": 18.23205869999947,
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "average_detector_seconds_per_scene": 18.205497319984715,
+    "projected_seconds_for_all_420": 7646.3088743935805,
+    "projected_minutes_for_all_420": 127.43848123989301,
+    "peak_process_working_set_bytes": 6397386752,
+    "peak_process_working_set_mib": 6101.0234375,
+    "memory_measurement": "Windows process working-set peak sampled every 100 ms."
+  },
+  "localization_default": {
+    "pixel_f1": 0.7980562784982906,
+    "polygon_precision": 0.4355073166004458,
+    "polygon_recall": 0.42804076578721784,
+    "polygon_f1": 0.4317417619367855,
+    "ground_truth_polygons": 10499,
+    "predicted_polygons": 10319,
+    "matched_polygons": 4494,
+    "mean_matched_iou": 0.6864059482699879
+  },
+  "localization_retained_setting": {
+    "setting": "p>=0.50_area>=128",
+    "parameters": {
+      "probability_threshold": 0.5,
+      "minimum_polygon_area_px2": 128.0
+    },
+    "overall": {
+      "pixel_f1": 0.7922692184616463,
+      "polygon_precision": 0.6868310087577035,
+      "polygon_recall": 0.4033717496904467,
+      "polygon_f1": 0.5082508250825083,
+      "ground_truth_polygons": 10499,
+      "predicted_polygons": 6166,
+      "matched_polygons": 4235,
+      "mean_matched_iou": 0.6920539950677045
+    },
+    "per_event": {
+      "guatemala-volcano": {
+        "pixel_f1": 0.7808267603455513,
+        "polygon_precision": 0.84375,
+        "polygon_recall": 0.5869565217391305,
+        "polygon_f1": 0.6923076923076924,
+        "ground_truth_polygons": 92,
+        "predicted_polygons": 64,
+        "matched_polygons": 54,
+        "mean_matched_iou": 0.6687454956549185
+      },
+      "hurricane-florence": {
+        "pixel_f1": 0.777223451742376,
+        "polygon_precision": 0.8793103448275862,
+        "polygon_recall": 0.5730337078651685,
+        "polygon_f1": 0.693877551020408,
+        "ground_truth_polygons": 89,
+        "predicted_polygons": 58,
+        "matched_polygons": 51,
+        "mean_matched_iou": 0.6769490323814691
+      },
+      "hurricane-harvey": {
+        "pixel_f1": 0.8107631700675177,
+        "polygon_precision": 0.7668308702791461,
+        "polygon_recall": 0.6928783382789317,
+        "polygon_f1": 0.7279812938425565,
+        "ground_truth_polygons": 674,
+        "predicted_polygons": 609,
+        "matched_polygons": 467,
+        "mean_matched_iou": 0.713957377878961
+      },
+      "hurricane-matthew": {
+        "pixel_f1": 0.5892393841345528,
+        "polygon_precision": 0.5829383886255924,
+        "polygon_recall": 0.2662337662337662,
+        "polygon_f1": 0.3655274888558692,
+        "ground_truth_polygons": 924,
+        "predicted_polygons": 422,
+        "matched_polygons": 246,
+        "mean_matched_iou": 0.6540879008731222
+      },
+      "hurricane-michael": {
+        "pixel_f1": 0.8595918692142421,
+        "polygon_precision": 0.8530734632683659,
+        "polygon_recall": 0.7016029593094945,
+        "polygon_f1": 0.7699594046008119,
+        "ground_truth_polygons": 811,
+        "predicted_polygons": 667,
+        "matched_polygons": 569,
+        "mean_matched_iou": 0.7413394623984352
+      },
+      "mexico-earthquake": {
+        "pixel_f1": 0.781157433142325,
+        "polygon_precision": 0.5944656488549618,
+        "polygon_recall": 0.36561032863849763,
+        "polygon_f1": 0.4527616279069767,
+        "ground_truth_polygons": 3408,
+        "predicted_polygons": 2096,
+        "matched_polygons": 1246,
+        "mean_matched_iou": 0.6765006870557562
+      },
+      "midwest-flooding": {
+        "pixel_f1": 0.726125142291283,
+        "polygon_precision": 0.7222222222222222,
+        "polygon_recall": 0.38613861386138615,
+        "polygon_f1": 0.5032258064516129,
+        "ground_truth_polygons": 101,
+        "predicted_polygons": 54,
+        "matched_polygons": 39,
+        "mean_matched_iou": 0.7008118339073963
+      },
+      "palu-tsunami": {
+        "pixel_f1": 0.7937933777822636,
+        "polygon_precision": 0.6486146095717884,
+        "polygon_recall": 0.2753274525527934,
+        "polygon_f1": 0.3865640833176957,
+        "ground_truth_polygons": 3741,
+        "predicted_polygons": 1588,
+        "matched_polygons": 1030,
+        "mean_matched_iou": 0.6611738634340971
+      },
+      "santa-rosa-wildfire": {
+        "pixel_f1": 0.8305385725835802,
+        "polygon_precision": 0.9296875,
+        "polygon_recall": 0.8350877192982457,
+        "polygon_f1": 0.879852125693161,
+        "ground_truth_polygons": 570,
+        "predicted_polygons": 512,
+        "matched_polygons": 476,
+        "mean_matched_iou": 0.7403777482128945
+      },
+      "socal-fire": {
+        "pixel_f1": 0.6677138015128343,
+        "polygon_precision": 0.59375,
+        "polygon_recall": 0.6404494382022472,
+        "polygon_f1": 0.6162162162162163,
+        "ground_truth_polygons": 89,
+        "predicted_polygons": 96,
+        "matched_polygons": 57,
+        "mean_matched_iou": 0.7085216390459161
+      }
+    }
+  },
+  "postprocessing_search": {
+    "even_search_best": {
+      "setting": "p>=0.50_area>=128",
+      "pixel_f1": 0.8018598467888233,
+      "polygon_precision": 0.702355460385439,
+      "polygon_recall": 0.4509624197983501,
+      "polygon_f1": 0.5492603963159364,
+      "ground_truth_polygons": 4364,
+      "predicted_polygons": 2802,
+      "matched_polygons": 1968,
+      "mean_matched_iou": 0.7004229638998102
+    },
+    "odd_confirmation_default": {
+      "pixel_f1": 0.7902734941671222,
+      "polygon_precision": 0.4249781659388646,
+      "polygon_recall": 0.39657701711491444,
+      "polygon_f1": 0.41028667790893764,
+      "ground_truth_polygons": 6135,
+      "predicted_polygons": 5725,
+      "matched_polygons": 2433,
+      "mean_matched_iou": 0.678927834931588
+    },
+    "odd_confirmation_candidate": {
+      "setting": "p>=0.50_area>=128",
+      "pixel_f1": 0.7825396101196717,
+      "polygon_precision": 0.6739001189060642,
+      "polygon_recall": 0.369519152404238,
+      "polygon_f1": 0.47731340141067485,
+      "ground_truth_polygons": 6135,
+      "predicted_polygons": 3364,
+      "matched_polygons": 2267,
+      "mean_matched_iou": 0.6847888293590217
+    },
+    "candidate_kept": true,
+    "retained_setting": "p>=0.50_area>=128",
+    "grid_search_even_all_settings": [
+      {
+        "setting": "p>=0.35_area>=0",
+        "pixel_f1": 0.8368346578293044,
+        "polygon_precision": 0.44097452934662235,
+        "polygon_recall": 0.4562328139321723,
+        "polygon_f1": 0.44847392724405905,
+        "ground_truth_polygons": 4364,
+        "predicted_polygons": 4515,
+        "matched_polygons": 1991,
+        "mean_matched_iou": 0.7270597164981752
+      },
+      {
+        "setting": "p>=0.35_area>=32",
+        "pixel_f1": 0.8368766887174717,
+        "polygon_precision": 0.630345264491606,
+        "polygon_recall": 0.4560036663611366,
+        "polygon_f1": 0.5291849488099988,
+        "ground_truth_polygons": 4364,
+        "predicted_polygons": 3157,
+        "matched_polygons": 1990,
+        "mean_matched_iou": 0.7271605928339551
+      },
+      {
+        "setting": "p>=0.35_area>=128",
+        "pixel_f1": 0.8347554592926362,
+        "polygon_precision": 0.7152091254752851,
+        "polygon_recall": 0.43102658111824016,
+        "polygon_f1": 0.5378896196740063,
+        "ground_truth_polygons": 4364,
+        "predicted_polygons": 2630,
+        "matched_polygons": 1881,
+        "mean_matched_iou": 0.7339524308586932
+      },
+      {
+        "setting": "p>=0.50_area>=0",
+        "pixel_f1": 0.8062048909140146,
+        "polygon_precision": 0.44862864606007835,
+        "polygon_recall": 0.4722731439046746,
+        "polygon_f1": 0.46014735432016074,
+        "ground_truth_polygons": 4364,
+        "predicted_polygons": 4594,
+        "matched_polygons": 2061,
+        "mean_matched_iou": 0.6952338229678662
+      },
+      {
+        "setting": "p>=0.50_area>=32",
+        "pixel_f1": 0.8059205157659929,
+        "polygon_precision": 0.6076061320754716,
+        "polygon_recall": 0.4722731439046746,
+        "polygon_f1": 0.5314595152140279,
+        "ground_truth_polygons": 4364,
+        "predicted_polygons": 3392,
+        "matched_polygons": 2061,
+        "mean_matched_iou": 0.6952338229678662
+      },
+      {
+        "setting": "p>=0.50_area>=128",
+        "pixel_f1": 0.8018598467888233,
+        "polygon_precision": 0.702355460385439,
+        "polygon_recall": 0.4509624197983501,
+        "polygon_f1": 0.5492603963159364,
+        "ground_truth_polygons": 4364,
+        "predicted_polygons": 2802,
+        "matched_polygons": 1968,
+        "mean_matched_iou": 0.7004229638998102
+      },
+      {
+        "setting": "p>=0.65_area>=0",
+        "pixel_f1": 0.7617541767101884,
+        "polygon_precision": 0.41033369214208826,
+        "polygon_recall": 0.4367552703941338,
+        "polygon_f1": 0.4231324231324231,
+        "ground_truth_polygons": 4364,
+        "predicted_polygons": 4645,
+        "matched_polygons": 1906,
+        "mean_matched_iou": 0.6643875881732448
+      },
+      {
+        "setting": "p>=0.65_area>=32",
+        "pixel_f1": 0.7609258315448597,
+        "polygon_precision": 0.5433542498573873,
+        "polygon_recall": 0.43652612282309805,
+        "polygon_f1": 0.48411689961880555,
+        "ground_truth_polygons": 4364,
+        "predicted_polygons": 3506,
+        "matched_polygons": 1905,
+        "mean_matched_iou": 0.6643391004071774
+      },
+      {
+        "setting": "p>=0.65_area>=128",
+        "pixel_f1": 0.7543043335790024,
+        "polygon_precision": 0.6433542101600557,
+        "polygon_recall": 0.42369385884509625,
+        "polygon_f1": 0.5109146172975959,
+        "ground_truth_polygons": 4364,
+        "predicted_polygons": 2874,
+        "matched_polygons": 1849,
+        "mean_matched_iou": 0.6671777428518185
+      }
+    ],
+    "splitting_merged_blobs": {
+      "searched": false,
+      "reason": "The current detector does not implement merged-blob splitting."
+    }
+  },
+  "end_to_end": {
+    "labels": [
+      "no-damage",
+      "minor-damage",
+      "major-damage",
+      "destroyed"
+    ],
+    "detected_and_matched": {
+      "buildings": 4193,
+      "accuracy": 0.8323396136417839,
+      "macro_f1": 0.7533333660502965,
+      "correct": 3490,
+      "class_f1": [
+        0.8981585869973694,
+        0.5174234424498416,
+        0.7222222222222222,
+        0.8755292125317528
+      ]
+    },
+    "detected_and_matched_confusion_matrix": [
+      [
+        2390,
+        299,
+        105,
+        98
+      ],
+      [
+        20,
+        245,
+        72,
+        15
+      ],
+      [
+        12,
+        48,
+        338,
+        16
+      ],
+      [
+        8,
+        3,
+        7,
+        517
+      ]
+    ],
+    "share_real_buildings_detected_and_correct": 0.3365477338476374,
+    "real_outline_classifier": {
+      "buildings": 10370,
+      "accuracy": 0.8386692381870781,
+      "macro_f1": 0.7359007000875433,
+      "correct": 8697,
+      "class_f1": [
+        0.9059741775475965,
+        0.5769603097773476,
+        0.6461143224149004,
+        0.8145539906103286
+      ]
+    },
+    "real_outline_confusion_matrix": [
+      [
+        6210,
+        548,
+        218,
+        470
+      ],
+      [
+        27,
+        596,
+        120,
+        41
+      ],
+      [
+        15,
+        113,
+        503,
+        76
+      ],
+      [
+        11,
+        25,
+        9,
+        1388
+      ]
+    ],
+    "per_event": {
+      "guatemala-volcano": {
+        "real_labeled": 92,
+        "both_correct": 44,
+        "matched_labeled": 54,
+        "matched_correct": 44,
+        "detected_polygons": 64,
+        "share_detected_and_correct": 0.4782608695652174
+      },
+      "hurricane-florence": {
+        "real_labeled": 74,
+        "both_correct": 27,
+        "matched_labeled": 42,
+        "matched_correct": 27,
+        "detected_polygons": 58,
+        "share_detected_and_correct": 0.36486486486486486
+      },
+      "hurricane-harvey": {
+        "real_labeled": 669,
+        "both_correct": 350,
+        "matched_labeled": 464,
+        "matched_correct": 350,
+        "detected_polygons": 609,
+        "share_detected_and_correct": 0.523168908819133
+      },
+      "hurricane-matthew": {
+        "real_labeled": 901,
+        "both_correct": 154,
+        "matched_labeled": 241,
+        "matched_correct": 154,
+        "detected_polygons": 422,
+        "share_detected_and_correct": 0.1709211986681465
+      },
+      "hurricane-michael": {
+        "real_labeled": 800,
+        "both_correct": 322,
+        "matched_labeled": 566,
+        "matched_correct": 322,
+        "detected_polygons": 667,
+        "share_detected_and_correct": 0.4025
+      },
+      "mexico-earthquake": {
+        "real_labeled": 3394,
+        "both_correct": 1193,
+        "matched_labeled": 1236,
+        "matched_correct": 1193,
+        "detected_polygons": 2096,
+        "share_detected_and_correct": 0.3515026517383618
+      },
+      "midwest-flooding": {
+        "real_labeled": 99,
+        "both_correct": 29,
+        "matched_labeled": 39,
+        "matched_correct": 29,
+        "detected_polygons": 54,
+        "share_detected_and_correct": 0.29292929292929293
+      },
+      "palu-tsunami": {
+        "real_labeled": 3685,
+        "both_correct": 880,
+        "matched_labeled": 1018,
+        "matched_correct": 880,
+        "detected_polygons": 1588,
+        "share_detected_and_correct": 0.23880597014925373
+      },
+      "santa-rosa-wildfire": {
+        "real_labeled": 567,
+        "both_correct": 441,
+        "matched_labeled": 476,
+        "matched_correct": 441,
+        "detected_polygons": 512,
+        "share_detected_and_correct": 0.7777777777777778
+      },
+      "socal-fire": {
+        "real_labeled": 89,
+        "both_correct": 50,
+        "matched_labeled": 57,
+        "matched_correct": 50,
+        "detected_polygons": 96,
+        "share_detected_and_correct": 0.5617977528089888
+      }
+    },
+    "scenes": [
+      {
+        "scene": "guatemala-volcano_00000013",
+        "event": "guatemala-volcano",
+        "real_labeled_buildings": 13,
+        "detected_polygons": 8,
+        "matched_labeled_buildings": 7,
+        "both_detected_and_correct": 7
+      },
+      {
+        "scene": "guatemala-volcano_00000018",
+        "event": "guatemala-volcano",
+        "real_labeled_buildings": 12,
+        "detected_polygons": 10,
+        "matched_labeled_buildings": 9,
+        "both_detected_and_correct": 5
+      },
+      {
+        "scene": "guatemala-volcano_00000024",
+        "event": "guatemala-volcano",
+        "real_labeled_buildings": 67,
+        "detected_polygons": 46,
+        "matched_labeled_buildings": 38,
+        "both_detected_and_correct": 32
+      },
+      {
+        "scene": "hurricane-florence_00000044",
+        "event": "hurricane-florence",
+        "real_labeled_buildings": 5,
+        "detected_polygons": 2,
+        "matched_labeled_buildings": 2,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "hurricane-florence_00000156",
+        "event": "hurricane-florence",
+        "real_labeled_buildings": 5,
+        "detected_polygons": 2,
+        "matched_labeled_buildings": 2,
+        "both_detected_and_correct": 1
+      },
+      {
+        "scene": "hurricane-florence_00000164",
+        "event": "hurricane-florence",
+        "real_labeled_buildings": 0,
+        "detected_polygons": 9,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "hurricane-florence_00000256",
+        "event": "hurricane-florence",
+        "real_labeled_buildings": 11,
+        "detected_polygons": 10,
+        "matched_labeled_buildings": 9,
+        "both_detected_and_correct": 7
+      },
+      {
+        "scene": "hurricane-florence_00000275",
+        "event": "hurricane-florence",
+        "real_labeled_buildings": 0,
+        "detected_polygons": 1,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "hurricane-florence_00000325",
+        "event": "hurricane-florence",
+        "real_labeled_buildings": 42,
+        "detected_polygons": 25,
+        "matched_labeled_buildings": 20,
+        "both_detected_and_correct": 13
+      },
+      {
+        "scene": "hurricane-florence_00000419",
+        "event": "hurricane-florence",
+        "real_labeled_buildings": 6,
+        "detected_polygons": 6,
+        "matched_labeled_buildings": 6,
+        "both_detected_and_correct": 5
+      },
+      {
+        "scene": "hurricane-florence_00000431",
+        "event": "hurricane-florence",
+        "real_labeled_buildings": 1,
+        "detected_polygons": 0,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "hurricane-florence_00000531",
+        "event": "hurricane-florence",
+        "real_labeled_buildings": 2,
+        "detected_polygons": 2,
+        "matched_labeled_buildings": 2,
+        "both_detected_and_correct": 1
+      },
+      {
+        "scene": "hurricane-florence_00000533",
+        "event": "hurricane-florence",
+        "real_labeled_buildings": 2,
+        "detected_polygons": 1,
+        "matched_labeled_buildings": 1,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "hurricane-harvey_00000000",
+        "event": "hurricane-harvey",
+        "real_labeled_buildings": 30,
+        "detected_polygons": 23,
+        "matched_labeled_buildings": 18,
+        "both_detected_and_correct": 9
+      },
+      {
+        "scene": "hurricane-harvey_00000071",
+        "event": "hurricane-harvey",
+        "real_labeled_buildings": 16,
+        "detected_polygons": 9,
+        "matched_labeled_buildings": 7,
+        "both_detected_and_correct": 6
+      },
+      {
+        "scene": "hurricane-harvey_00000142",
+        "event": "hurricane-harvey",
+        "real_labeled_buildings": 244,
+        "detected_polygons": 235,
+        "matched_labeled_buildings": 180,
+        "both_detected_and_correct": 164
+      },
+      {
+        "scene": "hurricane-harvey_00000212",
+        "event": "hurricane-harvey",
+        "real_labeled_buildings": 13,
+        "detected_polygons": 10,
+        "matched_labeled_buildings": 9,
+        "both_detected_and_correct": 9
+      },
+      {
+        "scene": "hurricane-harvey_00000231",
+        "event": "hurricane-harvey",
+        "real_labeled_buildings": 87,
+        "detected_polygons": 85,
+        "matched_labeled_buildings": 71,
+        "both_detected_and_correct": 46
+      },
+      {
+        "scene": "hurricane-harvey_00000284",
+        "event": "hurricane-harvey",
+        "real_labeled_buildings": 76,
+        "detected_polygons": 74,
+        "matched_labeled_buildings": 60,
+        "both_detected_and_correct": 11
+      },
+      {
+        "scene": "hurricane-harvey_00000319",
+        "event": "hurricane-harvey",
+        "real_labeled_buildings": 12,
+        "detected_polygons": 10,
+        "matched_labeled_buildings": 4,
+        "both_detected_and_correct": 3
+      },
+      {
+        "scene": "hurricane-harvey_00000337",
+        "event": "hurricane-harvey",
+        "real_labeled_buildings": 7,
+        "detected_polygons": 1,
+        "matched_labeled_buildings": 1,
+        "both_detected_and_correct": 1
+      },
+      {
+        "scene": "hurricane-harvey_00000354",
+        "event": "hurricane-harvey",
+        "real_labeled_buildings": 26,
+        "detected_polygons": 18,
+        "matched_labeled_buildings": 14,
+        "both_detected_and_correct": 14
+      },
+      {
+        "scene": "hurricane-harvey_00000435",
+        "event": "hurricane-harvey",
+        "real_labeled_buildings": 158,
+        "detected_polygons": 144,
+        "matched_labeled_buildings": 100,
+        "both_detected_and_correct": 87
+      },
+      {
+        "scene": "hurricane-matthew_00000044",
+        "event": "hurricane-matthew",
+        "real_labeled_buildings": 267,
+        "detected_polygons": 136,
+        "matched_labeled_buildings": 75,
+        "both_detected_and_correct": 31
+      },
+      {
+        "scene": "hurricane-matthew_00000050",
+        "event": "hurricane-matthew",
+        "real_labeled_buildings": 2,
+        "detected_polygons": 2,
+        "matched_labeled_buildings": 1,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "hurricane-matthew_00000082",
+        "event": "hurricane-matthew",
+        "real_labeled_buildings": 93,
+        "detected_polygons": 45,
+        "matched_labeled_buildings": 27,
+        "both_detected_and_correct": 13
+      },
+      {
+        "scene": "hurricane-matthew_00000102",
+        "event": "hurricane-matthew",
+        "real_labeled_buildings": 49,
+        "detected_polygons": 21,
+        "matched_labeled_buildings": 17,
+        "both_detected_and_correct": 10
+      },
+      {
+        "scene": "hurricane-matthew_00000171",
+        "event": "hurricane-matthew",
+        "real_labeled_buildings": 31,
+        "detected_polygons": 7,
+        "matched_labeled_buildings": 7,
+        "both_detected_and_correct": 4
+      },
+      {
+        "scene": "hurricane-matthew_00000231",
+        "event": "hurricane-matthew",
+        "real_labeled_buildings": 31,
+        "detected_polygons": 7,
+        "matched_labeled_buildings": 7,
+        "both_detected_and_correct": 5
+      },
+      {
+        "scene": "hurricane-matthew_00000233",
+        "event": "hurricane-matthew",
+        "real_labeled_buildings": 12,
+        "detected_polygons": 4,
+        "matched_labeled_buildings": 2,
+        "both_detected_and_correct": 2
+      },
+      {
+        "scene": "hurricane-matthew_00000368",
+        "event": "hurricane-matthew",
+        "real_labeled_buildings": 367,
+        "detected_polygons": 194,
+        "matched_labeled_buildings": 101,
+        "both_detected_and_correct": 85
+      },
+      {
+        "scene": "hurricane-matthew_00000388",
+        "event": "hurricane-matthew",
+        "real_labeled_buildings": 0,
+        "detected_polygons": 0,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "hurricane-matthew_00000392",
+        "event": "hurricane-matthew",
+        "real_labeled_buildings": 49,
+        "detected_polygons": 6,
+        "matched_labeled_buildings": 4,
+        "both_detected_and_correct": 4
+      },
+      {
+        "scene": "hurricane-michael_00000146",
+        "event": "hurricane-michael",
+        "real_labeled_buildings": 102,
+        "detected_polygons": 78,
+        "matched_labeled_buildings": 57,
+        "both_detected_and_correct": 30
+      },
+      {
+        "scene": "hurricane-michael_00000183",
+        "event": "hurricane-michael",
+        "real_labeled_buildings": 25,
+        "detected_polygons": 23,
+        "matched_labeled_buildings": 20,
+        "both_detected_and_correct": 9
+      },
+      {
+        "scene": "hurricane-michael_00000225",
+        "event": "hurricane-michael",
+        "real_labeled_buildings": 42,
+        "detected_polygons": 26,
+        "matched_labeled_buildings": 22,
+        "both_detected_and_correct": 15
+      },
+      {
+        "scene": "hurricane-michael_00000249",
+        "event": "hurricane-michael",
+        "real_labeled_buildings": 60,
+        "detected_polygons": 47,
+        "matched_labeled_buildings": 32,
+        "both_detected_and_correct": 13
+      },
+      {
+        "scene": "hurricane-michael_00000344",
+        "event": "hurricane-michael",
+        "real_labeled_buildings": 14,
+        "detected_polygons": 13,
+        "matched_labeled_buildings": 12,
+        "both_detected_and_correct": 6
+      },
+      {
+        "scene": "hurricane-michael_00000444",
+        "event": "hurricane-michael",
+        "real_labeled_buildings": 62,
+        "detected_polygons": 65,
+        "matched_labeled_buildings": 49,
+        "both_detected_and_correct": 28
+      },
+      {
+        "scene": "hurricane-michael_00000474",
+        "event": "hurricane-michael",
+        "real_labeled_buildings": 155,
+        "detected_polygons": 110,
+        "matched_labeled_buildings": 96,
+        "both_detected_and_correct": 52
+      },
+      {
+        "scene": "hurricane-michael_00000494",
+        "event": "hurricane-michael",
+        "real_labeled_buildings": 112,
+        "detected_polygons": 99,
+        "matched_labeled_buildings": 91,
+        "both_detected_and_correct": 47
+      },
+      {
+        "scene": "hurricane-michael_00000505",
+        "event": "hurricane-michael",
+        "real_labeled_buildings": 67,
+        "detected_polygons": 61,
+        "matched_labeled_buildings": 44,
+        "both_detected_and_correct": 18
+      },
+      {
+        "scene": "hurricane-michael_00000524",
+        "event": "hurricane-michael",
+        "real_labeled_buildings": 161,
+        "detected_polygons": 145,
+        "matched_labeled_buildings": 143,
+        "both_detected_and_correct": 104
+      },
+      {
+        "scene": "mexico-earthquake_00000011",
+        "event": "mexico-earthquake",
+        "real_labeled_buildings": 196,
+        "detected_polygons": 105,
+        "matched_labeled_buildings": 36,
+        "both_detected_and_correct": 31
+      },
+      {
+        "scene": "mexico-earthquake_00000017",
+        "event": "mexico-earthquake",
+        "real_labeled_buildings": 320,
+        "detected_polygons": 235,
+        "matched_labeled_buildings": 172,
+        "both_detected_and_correct": 168
+      },
+      {
+        "scene": "mexico-earthquake_00000023",
+        "event": "mexico-earthquake",
+        "real_labeled_buildings": 257,
+        "detected_polygons": 198,
+        "matched_labeled_buildings": 120,
+        "both_detected_and_correct": 116
+      },
+      {
+        "scene": "mexico-earthquake_00000031",
+        "event": "mexico-earthquake",
+        "real_labeled_buildings": 5,
+        "detected_polygons": 5,
+        "matched_labeled_buildings": 2,
+        "both_detected_and_correct": 2
+      },
+      {
+        "scene": "mexico-earthquake_00000047",
+        "event": "mexico-earthquake",
+        "real_labeled_buildings": 248,
+        "detected_polygons": 149,
+        "matched_labeled_buildings": 70,
+        "both_detected_and_correct": 69
+      },
+      {
+        "scene": "mexico-earthquake_00000083",
+        "event": "mexico-earthquake",
+        "real_labeled_buildings": 908,
+        "detected_polygons": 408,
+        "matched_labeled_buildings": 193,
+        "both_detected_and_correct": 181
+      },
+      {
+        "scene": "mexico-earthquake_00000088",
+        "event": "mexico-earthquake",
+        "real_labeled_buildings": 284,
+        "detected_polygons": 188,
+        "matched_labeled_buildings": 127,
+        "both_detected_and_correct": 126
+      },
+      {
+        "scene": "mexico-earthquake_00000089",
+        "event": "mexico-earthquake",
+        "real_labeled_buildings": 340,
+        "detected_polygons": 201,
+        "matched_labeled_buildings": 133,
+        "both_detected_and_correct": 132
+      },
+      {
+        "scene": "mexico-earthquake_00000151",
+        "event": "mexico-earthquake",
+        "real_labeled_buildings": 301,
+        "detected_polygons": 238,
+        "matched_labeled_buildings": 154,
+        "both_detected_and_correct": 151
+      },
+      {
+        "scene": "mexico-earthquake_00000185",
+        "event": "mexico-earthquake",
+        "real_labeled_buildings": 535,
+        "detected_polygons": 369,
+        "matched_labeled_buildings": 229,
+        "both_detected_and_correct": 217
+      },
+      {
+        "scene": "midwest-flooding_00000140",
+        "event": "midwest-flooding",
+        "real_labeled_buildings": 15,
+        "detected_polygons": 8,
+        "matched_labeled_buildings": 5,
+        "both_detected_and_correct": 3
+      },
+      {
+        "scene": "midwest-flooding_00000156",
+        "event": "midwest-flooding",
+        "real_labeled_buildings": 0,
+        "detected_polygons": 0,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "midwest-flooding_00000162",
+        "event": "midwest-flooding",
+        "real_labeled_buildings": 2,
+        "detected_polygons": 1,
+        "matched_labeled_buildings": 1,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "midwest-flooding_00000202",
+        "event": "midwest-flooding",
+        "real_labeled_buildings": 3,
+        "detected_polygons": 0,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "midwest-flooding_00000204",
+        "event": "midwest-flooding",
+        "real_labeled_buildings": 17,
+        "detected_polygons": 5,
+        "matched_labeled_buildings": 5,
+        "both_detected_and_correct": 3
+      },
+      {
+        "scene": "midwest-flooding_00000206",
+        "event": "midwest-flooding",
+        "real_labeled_buildings": 14,
+        "detected_polygons": 13,
+        "matched_labeled_buildings": 13,
+        "both_detected_and_correct": 11
+      },
+      {
+        "scene": "midwest-flooding_00000270",
+        "event": "midwest-flooding",
+        "real_labeled_buildings": 24,
+        "detected_polygons": 15,
+        "matched_labeled_buildings": 5,
+        "both_detected_and_correct": 4
+      },
+      {
+        "scene": "midwest-flooding_00000329",
+        "event": "midwest-flooding",
+        "real_labeled_buildings": 0,
+        "detected_polygons": 0,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "midwest-flooding_00000394",
+        "event": "midwest-flooding",
+        "real_labeled_buildings": 15,
+        "detected_polygons": 5,
+        "matched_labeled_buildings": 5,
+        "both_detected_and_correct": 5
+      },
+      {
+        "scene": "midwest-flooding_00000442",
+        "event": "midwest-flooding",
+        "real_labeled_buildings": 9,
+        "detected_polygons": 7,
+        "matched_labeled_buildings": 5,
+        "both_detected_and_correct": 3
+      },
+      {
+        "scene": "palu-tsunami_00000019",
+        "event": "palu-tsunami",
+        "real_labeled_buildings": 241,
+        "detected_polygons": 118,
+        "matched_labeled_buildings": 69,
+        "both_detected_and_correct": 54
+      },
+      {
+        "scene": "palu-tsunami_00000047",
+        "event": "palu-tsunami",
+        "real_labeled_buildings": 237,
+        "detected_polygons": 163,
+        "matched_labeled_buildings": 123,
+        "both_detected_and_correct": 108
+      },
+      {
+        "scene": "palu-tsunami_00000057",
+        "event": "palu-tsunami",
+        "real_labeled_buildings": 86,
+        "detected_polygons": 55,
+        "matched_labeled_buildings": 37,
+        "both_detected_and_correct": 30
+      },
+      {
+        "scene": "palu-tsunami_00000073",
+        "event": "palu-tsunami",
+        "real_labeled_buildings": 116,
+        "detected_polygons": 88,
+        "matched_labeled_buildings": 70,
+        "both_detected_and_correct": 58
+      },
+      {
+        "scene": "palu-tsunami_00000110",
+        "event": "palu-tsunami",
+        "real_labeled_buildings": 102,
+        "detected_polygons": 5,
+        "matched_labeled_buildings": 1,
+        "both_detected_and_correct": 1
+      },
+      {
+        "scene": "palu-tsunami_00000137",
+        "event": "palu-tsunami",
+        "real_labeled_buildings": 1766,
+        "detected_polygons": 524,
+        "matched_labeled_buildings": 289,
+        "both_detected_and_correct": 269
+      },
+      {
+        "scene": "palu-tsunami_00000171",
+        "event": "palu-tsunami",
+        "real_labeled_buildings": 71,
+        "detected_polygons": 49,
+        "matched_labeled_buildings": 38,
+        "both_detected_and_correct": 33
+      },
+      {
+        "scene": "palu-tsunami_00000175",
+        "event": "palu-tsunami",
+        "real_labeled_buildings": 347,
+        "detected_polygons": 289,
+        "matched_labeled_buildings": 204,
+        "both_detected_and_correct": 162
+      },
+      {
+        "scene": "palu-tsunami_00000182",
+        "event": "palu-tsunami",
+        "real_labeled_buildings": 614,
+        "detected_polygons": 224,
+        "matched_labeled_buildings": 133,
+        "both_detected_and_correct": 124
+      },
+      {
+        "scene": "palu-tsunami_00000191",
+        "event": "palu-tsunami",
+        "real_labeled_buildings": 105,
+        "detected_polygons": 73,
+        "matched_labeled_buildings": 54,
+        "both_detected_and_correct": 41
+      },
+      {
+        "scene": "santa-rosa-wildfire_00000023",
+        "event": "santa-rosa-wildfire",
+        "real_labeled_buildings": 24,
+        "detected_polygons": 14,
+        "matched_labeled_buildings": 10,
+        "both_detected_and_correct": 10
+      },
+      {
+        "scene": "santa-rosa-wildfire_00000091",
+        "event": "santa-rosa-wildfire",
+        "real_labeled_buildings": 4,
+        "detected_polygons": 3,
+        "matched_labeled_buildings": 3,
+        "both_detected_and_correct": 3
+      },
+      {
+        "scene": "santa-rosa-wildfire_00000109",
+        "event": "santa-rosa-wildfire",
+        "real_labeled_buildings": 14,
+        "detected_polygons": 7,
+        "matched_labeled_buildings": 7,
+        "both_detected_and_correct": 6
+      },
+      {
+        "scene": "santa-rosa-wildfire_00000135",
+        "event": "santa-rosa-wildfire",
+        "real_labeled_buildings": 26,
+        "detected_polygons": 24,
+        "matched_labeled_buildings": 19,
+        "both_detected_and_correct": 18
+      },
+      {
+        "scene": "santa-rosa-wildfire_00000161",
+        "event": "santa-rosa-wildfire",
+        "real_labeled_buildings": 244,
+        "detected_polygons": 236,
+        "matched_labeled_buildings": 231,
+        "both_detected_and_correct": 220
+      },
+      {
+        "scene": "santa-rosa-wildfire_00000170",
+        "event": "santa-rosa-wildfire",
+        "real_labeled_buildings": 28,
+        "detected_polygons": 23,
+        "matched_labeled_buildings": 17,
+        "both_detected_and_correct": 13
+      },
+      {
+        "scene": "santa-rosa-wildfire_00000173",
+        "event": "santa-rosa-wildfire",
+        "real_labeled_buildings": 168,
+        "detected_polygons": 161,
+        "matched_labeled_buildings": 148,
+        "both_detected_and_correct": 138
+      },
+      {
+        "scene": "santa-rosa-wildfire_00000272",
+        "event": "santa-rosa-wildfire",
+        "real_labeled_buildings": 15,
+        "detected_polygons": 11,
+        "matched_labeled_buildings": 9,
+        "both_detected_and_correct": 8
+      },
+      {
+        "scene": "santa-rosa-wildfire_00000324",
+        "event": "santa-rosa-wildfire",
+        "real_labeled_buildings": 17,
+        "detected_polygons": 11,
+        "matched_labeled_buildings": 10,
+        "both_detected_and_correct": 10
+      },
+      {
+        "scene": "santa-rosa-wildfire_00000333",
+        "event": "santa-rosa-wildfire",
+        "real_labeled_buildings": 27,
+        "detected_polygons": 22,
+        "matched_labeled_buildings": 22,
+        "both_detected_and_correct": 15
+      },
+      {
+        "scene": "socal-fire_00000010",
+        "event": "socal-fire",
+        "real_labeled_buildings": 0,
+        "detected_polygons": 32,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "socal-fire_00000057",
+        "event": "socal-fire",
+        "real_labeled_buildings": 0,
+        "detected_polygons": 0,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "socal-fire_00000156",
+        "event": "socal-fire",
+        "real_labeled_buildings": 46,
+        "detected_polygons": 44,
+        "matched_labeled_buildings": 42,
+        "both_detected_and_correct": 39
+      },
+      {
+        "scene": "socal-fire_00000220",
+        "event": "socal-fire",
+        "real_labeled_buildings": 25,
+        "detected_polygons": 11,
+        "matched_labeled_buildings": 11,
+        "both_detected_and_correct": 7
+      },
+      {
+        "scene": "socal-fire_00000247",
+        "event": "socal-fire",
+        "real_labeled_buildings": 0,
+        "detected_polygons": 0,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "socal-fire_00000331",
+        "event": "socal-fire",
+        "real_labeled_buildings": 0,
+        "detected_polygons": 0,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "socal-fire_00000436",
+        "event": "socal-fire",
+        "real_labeled_buildings": 18,
+        "detected_polygons": 9,
+        "matched_labeled_buildings": 4,
+        "both_detected_and_correct": 4
+      },
+      {
+        "scene": "socal-fire_00000994",
+        "event": "socal-fire",
+        "real_labeled_buildings": 0,
+        "detected_polygons": 0,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "socal-fire_00001110",
+        "event": "socal-fire",
+        "real_labeled_buildings": 0,
+        "detected_polygons": 0,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      },
+      {
+        "scene": "socal-fire_00001167",
+        "event": "socal-fire",
+        "real_labeled_buildings": 0,
+        "detected_polygons": 0,
+        "matched_labeled_buildings": 0,
+        "both_detected_and_correct": 0
+      }
+    ]
+  },
+  "file_sizes": {
+    "detector_weights_files": [
+      {
+        "path": "detector_weights\\xview2_localization.h5",
+        "bytes": 69237143,
+        "mib": 66.02968502044678
+      },
+      {
+        "path": "detector_weights\\xview2_localization_finetune_full.json",
+        "bytes": 905,
+        "mib": 0.0008630752563476562
+      },
+      {
+        "path": "detector_weights\\xview2_localization_finetune_v1.json",
+        "bytes": 833,
+        "mib": 0.0007944107055664062
+      },
+      {
+        "path": "detector_weights\\xview2_localization_finetune_v2.json",
+        "bytes": 836,
+        "mib": 0.000797271728515625
+      },
+      {
+        "path": "detector_weights\\xview2_localization_finetune_v2_validation.json",
+        "bytes": 1309,
+        "mib": 0.0012483596801757812
+      },
+      {
+        "path": "detector_weights\\xview2_localization_finetune_validation.json",
+        "bytes": 1311,
+        "mib": 0.0012502670288085938
+      },
+      {
+        "path": "detector_weights\\xview2_localization_finetuned_v1.npz",
+        "bytes": 69237068,
+        "mib": 66.02961349487305
+      },
+      {
+        "path": "detector_weights\\xview2_localization_finetuned_v2.npz",
+        "bytes": 69237577,
+        "mib": 66.0300989151001
+      },
+      {
+        "path": "detector_weights\\xview2_localization_fulltrain_v3.npz",
+        "bytes": 69235640,
+        "mib": 66.02825164794922
+      },
+      {
+        "path": "detector_weights\\xview2_localization_fulltrain_validation.json",
+        "bytes": 1308,
+        "mib": 0.001247406005859375
+      },
+      {
+        "path": "detector_weights\\xview2_mean.npy",
+        "bytes": 140,
+        "mib": 0.000133514404296875
+      }
+    ],
+    "tracked_repository": {
+      "tracked_file_count_excluding_test_directories": 79,
+      "logical_bytes_excluding_test_directories": 144522029,
+      "mib_excluding_test_directories": 137.82694721221924,
+      "measurement_note": "Current logical sizes of git-tracked files, excluding paths inside test directories; excludes .git metadata and is not compressed Git transfer size."
+    }
+  },
+  "unchanged_sha256": {
+    "before": {
+      "best_model.pth": "738e4f4638f4a8c4c3d725873f0b4bfec770e921bae40ef66224da5aab86ef8f",
+      "test_results.json": "4ef79f40082da4e30743cbbac2f5caa2959bc9e5b7c996313d2e190c35c25f8e",
+      "detector_weights\\xview2_localization.h5": "86028c20806c554d42dd5da5f2ed76912e5673da667c250ed3b0dde900925b52"
+    },
+    "after": {
+      "best_model.pth": "738e4f4638f4a8c4c3d725873f0b4bfec770e921bae40ef66224da5aab86ef8f",
+      "test_results.json": "4ef79f40082da4e30743cbbac2f5caa2959bc9e5b7c996313d2e190c35c25f8e",
+      "detector_weights\\xview2_localization.h5": "86028c20806c554d42dd5da5f2ed76912e5673da667c250ed3b0dde900925b52"
+    }
+  }
+}

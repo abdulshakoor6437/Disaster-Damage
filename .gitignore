@@ -5,6 +5,7 @@ __pycache__/
 *.npz
 *.tar
 *.tar.gz
+detector_weights/
 !best_model.pth
 train/
 test/

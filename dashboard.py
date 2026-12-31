@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import io
+import importlib.util
 import json
+import os
 import re
 from pathlib import Path
 
@@ -178,10 +180,28 @@ def predict_scene(data_dir: str, scene: str) -> dict:
 
 @st.cache_resource
 def load_detector():
+    if not detector_is_available():
+        raise RuntimeError("Automatic building detection is only available in the local version.")
     from building_detector import XView2Localizer
 
     return XView2Localizer(ROOT / "detector_weights" / "xview2_localization.h5",
                            ROOT / "detector_weights" / "xview2_mean.npy")
+
+
+def detector_is_available() -> bool:
+    """Check optional detector assets and dependencies without importing them."""
+    if os.environ.get("DAMAGE_DASHBOARD_HIDE_DETECTOR", "").strip().lower() in {"1", "true", "yes", "on"}:
+        return False
+    weights = ROOT / "detector_weights"
+    if not (weights / "xview2_localization.h5").is_file() or not (weights / "xview2_mean.npy").is_file():
+        return False
+    for package in ("cv2", "chainer", "simplification"):
+        try:
+            if importlib.util.find_spec(package) is None:
+                return False
+        except (ImportError, ValueError):
+            return False
+    return True
 
 
 @st.cache_data(show_spinner="Detecting building outlines on CPU...", max_entries=4)
@@ -358,12 +378,20 @@ def main() -> None:
             event_scenes = [item for item in scenes if item.split("_", 1)[0] == event]
             scene = st.selectbox("Scene", event_scenes)
         else:
+            detector_available = detector_is_available()
+            outline_options = ["Upload xBD JSON"]
+            if detector_available:
+                outline_options.append("Automatic detection")
             outline_source = st.radio(
                 "Building outlines",
-                ["Upload xBD JSON", "Automatic detection"],
+                outline_options,
                 key="outline_source",
             )
             automatic_detection = outline_source == "Automatic detection"
+            if not detector_available:
+                st.info("Automatic building detection is only available in the local version.")
+            if automatic_detection:
+                st.warning("Automatic detection finds roughly 4 in 10 buildings on average (validation sample), and fewer in dense areas, so building counts are undercounts. Damage percentages are more reliable than counts.")
             pre_file = st.file_uploader("Pre-disaster image", type=["png", "jpg", "jpeg", "tif", "tiff"], key="upload_pre")
             post_file = st.file_uploader("Post-disaster image", type=["png", "jpg", "jpeg", "tif", "tiff"], key="upload_post")
             json_file = None if automatic_detection else st.file_uploader("Building outlines", type=["json"], key="upload_json")
@@ -380,7 +408,11 @@ def main() -> None:
                             st.stop()
                         image_size = check_pre.size
                     if automatic_detection:
-                        detected_polygons = detect_buildings(pre_bytes)
+                        try:
+                            detected_polygons = detect_buildings(pre_bytes)
+                        except Exception:
+                            st.info("Automatic building detection is only available in the local version.")
+                            st.stop()
                         if not detected_polygons:
                             st.error("Automatic building detection returned no valid polygons for this image.")
                             st.stop()

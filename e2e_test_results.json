@@ -1,0 +1,592 @@
+{
+  "evaluation_only": true,
+  "training_performed": false,
+  "sample_is_full_test_set": false,
+  "sample_note": "This is a 185-scene sample, not the full test set.",
+  "sample_list": "e2e_test_scenes.json",
+  "sample_seed": 2025,
+  "frozen_detector_postprocessing": {
+    "probability_threshold": 0.5,
+    "minimum_polygon_area_px2": 128,
+    "split_merged_blobs": false,
+    "false_alarm_correction": false
+  },
+  "scene_counts_per_event": {
+    "guatemala-volcano": 5,
+    "hurricane-florence": 20,
+    "hurricane-harvey": 20,
+    "hurricane-matthew": 20,
+    "hurricane-michael": 20,
+    "mexico-earthquake": 20,
+    "midwest-flooding": 20,
+    "palu-tsunami": 20,
+    "santa-rosa-wildfire": 20,
+    "socal-fire": 20
+  },
+  "scene_count": 185,
+  "scene_results_jsonl": "e2e_test_scenes.jsonl",
+  "runtime": {
+    "average_detector_seconds_per_scene": 16.824645884323715,
+    "average_total_seconds_per_scene": 18.20693584053771,
+    "total_elapsed_scene_seconds": 3368.283130499476
+  },
+  "localization_overall": {
+    "pixel_f1": 0.79499766656427,
+    "polygon_precision": 0.6810664256665161,
+    "polygon_recall": 0.47120615269180266,
+    "polygon_f1": 0.5570256486066968,
+    "ground_truth_polygons": 15993,
+    "predicted_polygons": 11065,
+    "matched_polygons": 7536,
+    "pixel_counts": {
+      "tp": 11045440,
+      "fp": 661247,
+      "fn": 5035225
+    }
+  },
+  "localization_per_event": {
+    "guatemala-volcano": {
+      "pixel_f1": 0.5881468577360427,
+      "polygon_precision": 0.5,
+      "polygon_recall": 0.4375,
+      "polygon_f1": 0.4666666666666667,
+      "ground_truth_polygons": 32,
+      "predicted_polygons": 28,
+      "matched_polygons": 14,
+      "pixel_counts": {
+        "tp": 24646,
+        "fp": 14248,
+        "fn": 20269
+      }
+    },
+    "hurricane-florence": {
+      "pixel_f1": 0.8139828447565738,
+      "polygon_precision": 0.935251798561151,
+      "polygon_recall": 0.7084468664850136,
+      "polygon_f1": 0.806201550387597,
+      "ground_truth_polygons": 367,
+      "predicted_polygons": 278,
+      "matched_polygons": 260,
+      "pixel_counts": {
+        "tp": 289528,
+        "fp": 19519,
+        "fn": 112811
+      }
+    },
+    "hurricane-harvey": {
+      "pixel_f1": 0.8241419796843044,
+      "polygon_precision": 0.7411347517730497,
+      "polygon_recall": 0.6994645247657296,
+      "polygon_f1": 0.7196969696969698,
+      "ground_truth_polygons": 1494,
+      "predicted_polygons": 1410,
+      "matched_polygons": 1045,
+      "pixel_counts": {
+        "tp": 2026472,
+        "fp": 99930,
+        "fn": 764900
+      }
+    },
+    "hurricane-matthew": {
+      "pixel_f1": 0.5265733395485791,
+      "polygon_precision": 0.673202614379085,
+      "polygon_recall": 0.24465558194774348,
+      "polygon_f1": 0.3588850174216028,
+      "ground_truth_polygons": 842,
+      "predicted_polygons": 306,
+      "matched_polygons": 206,
+      "pixel_counts": {
+        "tp": 124825,
+        "fp": 11986,
+        "fn": 212467
+      }
+    },
+    "hurricane-michael": {
+      "pixel_f1": 0.8252039140082864,
+      "polygon_precision": 0.84375,
+      "polygon_recall": 0.7210682492581603,
+      "polygon_f1": 0.7776000000000001,
+      "ground_truth_polygons": 1011,
+      "predicted_polygons": 864,
+      "matched_polygons": 729,
+      "pixel_counts": {
+        "tp": 1099623,
+        "fp": 69324,
+        "fn": 396524
+      }
+    },
+    "mexico-earthquake": {
+      "pixel_f1": 0.7743214633586539,
+      "polygon_precision": 0.5158357771260997,
+      "polygon_recall": 0.3431525555989075,
+      "polygon_f1": 0.41213683223992503,
+      "ground_truth_polygons": 5126,
+      "predicted_polygons": 3410,
+      "matched_polygons": 1759,
+      "pixel_counts": {
+        "tp": 3424276,
+        "fp": 294061,
+        "fn": 1701972
+      }
+    },
+    "midwest-flooding": {
+      "pixel_f1": 0.8395534597809955,
+      "polygon_precision": 0.7894736842105263,
+      "polygon_recall": 0.5075187969924813,
+      "polygon_f1": 0.6178489702517163,
+      "ground_truth_polygons": 266,
+      "predicted_polygons": 171,
+      "matched_polygons": 135,
+      "pixel_counts": {
+        "tp": 287359,
+        "fp": 13214,
+        "fn": 96620
+      }
+    },
+    "palu-tsunami": {
+      "pixel_f1": 0.7932914627274429,
+      "polygon_precision": 0.7109872611464968,
+      "polygon_recall": 0.45857583019513865,
+      "polygon_f1": 0.5575442247658688,
+      "ground_truth_polygons": 5842,
+      "predicted_polygons": 3768,
+      "matched_polygons": 2679,
+      "pixel_counts": {
+        "tp": 2752955,
+        "fp": 102532,
+        "fn": 1332147
+      }
+    },
+    "santa-rosa-wildfire": {
+      "pixel_f1": 0.8305346222687707,
+      "polygon_precision": 0.8723747980613893,
+      "polygon_recall": 0.7552447552447552,
+      "polygon_f1": 0.8095952023988005,
+      "ground_truth_polygons": 715,
+      "predicted_polygons": 619,
+      "matched_polygons": 540,
+      "pixel_counts": {
+        "tp": 799733,
+        "fp": 30347,
+        "fn": 296014
+      }
+    },
+    "socal-fire": {
+      "pixel_f1": 0.8006293165910906,
+      "polygon_precision": 0.8009478672985783,
+      "polygon_recall": 0.5671140939597316,
+      "polygon_f1": 0.6640471512770139,
+      "ground_truth_polygons": 298,
+      "predicted_polygons": 211,
+      "matched_polygons": 169,
+      "pixel_counts": {
+        "tp": 216023,
+        "fp": 6086,
+        "fn": 101501
+      }
+    }
+  },
+  "damage_on_matched_buildings": {
+    "buildings": 7412,
+    "accuracy": 0.7872369131138695,
+    "macro_f1": 0.6480664128332378,
+    "correct": 5835,
+    "class_f1": [
+      0.8784589811283856,
+      0.41679873217115687,
+      0.6430801248699272,
+      0.6539278131634819
+    ],
+    "confusion_matrix": [
+      [
+        4492,
+        453,
+        365,
+        341
+      ],
+      [
+        41,
+        263,
+        139,
+        37
+      ],
+      [
+        31,
+        59,
+        618,
+        44
+      ],
+      [
+        12,
+        7,
+        48,
+        462
+      ]
+    ]
+  },
+  "share_real_labeled_buildings_detected_and_correct": 0.37251021450459654,
+  "real_labeled_buildings": 15664,
+  "both_detected_and_correct": 5835,
+  "classifier_on_real_outlines": {
+    "buildings": 15664,
+    "accuracy": 0.7880490296220634,
+    "macro_f1": 0.6201641599423868,
+    "correct": 12344,
+    "class_f1": [
+      0.882131966235029,
+      0.43925637699956765,
+      0.5621584699453552,
+      0.5971098265895953
+    ],
+    "confusion_matrix": [
+      [
+        9980,
+        784,
+        678,
+        1018
+      ],
+      [
+        76,
+        508,
+        211,
+        118
+      ],
+      [
+        87,
+        90,
+        823,
+        125
+      ],
+      [
+        24,
+        18,
+        91,
+        1033
+      ]
+    ]
+  },
+  "damage_mix": {
+    "class_order": [
+      "no-damage",
+      "minor-damage",
+      "major-damage",
+      "destroyed"
+    ],
+    "detected_polygon_predictions": {
+      "counts": [
+        7084,
+        1026,
+        1563,
+        1392
+      ],
+      "total": 11065,
+      "shares": [
+        0.6402169001355625,
+        0.09272480795300497,
+        0.1412562132851333,
+        0.12580207862629914
+      ]
+    },
+    "real_labeled_outlines": {
+      "counts": [
+        12460,
+        913,
+        1125,
+        1166
+      ],
+      "total": 15664,
+      "shares": [
+        0.7954545454545454,
+        0.05828651685393258,
+        0.07182073544433094,
+        0.07443820224719101
+      ]
+    }
+  },
+  "damage_per_event": {
+    "guatemala-volcano": {
+      "detected_matched_damage": {
+        "buildings": 14,
+        "accuracy": 0.42857142857142855,
+        "macro_f1": 0.40625,
+        "correct": 6,
+        "class_f1": [
+          0.625,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "real_outline_damage": {
+        "buildings": 30,
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.40098039215686276,
+        "correct": 10,
+        "class_f1": [
+          0.47058823529411764,
+          0.13333333333333333,
+          0.0,
+          1.0
+        ]
+      },
+      "share_real_detected_and_correct": 0.2
+    },
+    "hurricane-florence": {
+      "detected_matched_damage": {
+        "buildings": 183,
+        "accuracy": 0.7377049180327869,
+        "macro_f1": 0.35723431498079383,
+        "correct": 135,
+        "class_f1": [
+          0.8380281690140845,
+          0.09090909090909091,
+          0.5,
+          0.0
+        ]
+      },
+      "real_outline_damage": {
+        "buildings": 283,
+        "accuracy": 0.7243816254416962,
+        "macro_f1": 0.4439728668607771,
+        "correct": 205,
+        "class_f1": [
+          0.836027713625866,
+          0.1111111111111111,
+          0.46511627906976744,
+          0.36363636363636365
+        ]
+      },
+      "share_real_detected_and_correct": 0.47703180212014135
+    },
+    "hurricane-harvey": {
+      "detected_matched_damage": {
+        "buildings": 1032,
+        "accuracy": 0.6065891472868217,
+        "macro_f1": 0.3375484992834886,
+        "correct": 626,
+        "class_f1": [
+          0.32189973614775724,
+          0.17120622568093385,
+          0.7915142648134601,
+          0.06557377049180328
+        ]
+      },
+      "real_outline_damage": {
+        "buildings": 1452,
+        "accuracy": 0.5661157024793388,
+        "macro_f1": 0.3322524264086524,
+        "correct": 822,
+        "class_f1": [
+          0.3020833333333333,
+          0.21483375959079284,
+          0.7495926127104834,
+          0.0625
+        ]
+      },
+      "share_real_detected_and_correct": 0.43112947658402206
+    },
+    "hurricane-matthew": {
+      "detected_matched_damage": {
+        "buildings": 201,
+        "accuracy": 0.681592039800995,
+        "macro_f1": 0.4728829284750337,
+        "correct": 137,
+        "class_f1": [
+          0.16666666666666666,
+          0.8016194331983806,
+          0.2916666666666667,
+          0.631578947368421
+        ]
+      },
+      "real_outline_damage": {
+        "buildings": 788,
+        "accuracy": 0.6687817258883249,
+        "macro_f1": 0.45125043512140284,
+        "correct": 527,
+        "class_f1": [
+          0.0,
+          0.7413127413127413,
+          0.33548387096774196,
+          0.7282051282051282
+        ]
+      },
+      "share_real_detected_and_correct": 0.17385786802030456
+    },
+    "hurricane-michael": {
+      "detected_matched_damage": {
+        "buildings": 729,
+        "accuracy": 0.438957475994513,
+        "macro_f1": 0.42268642296528647,
+        "correct": 320,
+        "class_f1": [
+          0.4540727902946274,
+          0.43956043956043955,
+          0.40425531914893614,
+          0.39285714285714285
+        ]
+      },
+      "real_outline_damage": {
+        "buildings": 1009,
+        "accuracy": 0.3875123885034688,
+        "macro_f1": 0.4060760613565207,
+        "correct": 391,
+        "class_f1": [
+          0.3527885862516213,
+          0.3954022988505747,
+          0.44534412955465585,
+          0.4307692307692308
+        ]
+      },
+      "share_real_detected_and_correct": 0.31714568880079286
+    },
+    "mexico-earthquake": {
+      "detected_matched_damage": {
+        "buildings": 1756,
+        "accuracy": 0.929384965831435,
+        "macro_f1": 0.25758247168882326,
+        "correct": 1632,
+        "class_f1": [
+          0.9636632200886263,
+          0.0,
+          0.06666666666666667,
+          0.0
+        ]
+      },
+      "real_outline_damage": {
+        "buildings": 5120,
+        "accuracy": 0.93359375,
+        "macro_f1": 0.24151172190784156,
+        "correct": 4780,
+        "class_f1": [
+          0.9660468876313663,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "share_real_detected_and_correct": 0.31875
+    },
+    "midwest-flooding": {
+      "detected_matched_damage": {
+        "buildings": 134,
+        "accuracy": 0.6194029850746269,
+        "macro_f1": 0.2980555555555556,
+        "correct": 83,
+        "class_f1": [
+          0.77,
+          0.0,
+          0.2222222222222222,
+          0.2
+        ]
+      },
+      "real_outline_damage": {
+        "buildings": 257,
+        "accuracy": 0.5914396887159533,
+        "macro_f1": 0.2461870558836258,
+        "correct": 152,
+        "class_f1": [
+          0.7651715039577837,
+          0.07142857142857142,
+          0.14814814814814814,
+          0.0
+        ]
+      },
+      "share_real_detected_and_correct": 0.3229571984435798
+    },
+    "palu-tsunami": {
+      "detected_matched_damage": {
+        "buildings": 2654,
+        "accuracy": 0.8703843255463452,
+        "macro_f1": 0.4456562192893587,
+        "correct": 2310,
+        "class_f1": [
+          0.9257901969766377,
+          0.0,
+          0.1476510067114094,
+          0.7091836734693877
+        ]
+      },
+      "real_outline_damage": {
+        "buildings": 5721,
+        "accuracy": 0.8152420905436113,
+        "macro_f1": 0.40714639351169346,
+        "correct": 4664,
+        "class_f1": [
+          0.8905478098583818,
+          0.0,
+          0.1282051282051282,
+          0.6098326359832636
+        ]
+      },
+      "share_real_detected_and_correct": 0.4037755637126377
+    },
+    "santa-rosa-wildfire": {
+      "detected_matched_damage": {
+        "buildings": 540,
+        "accuracy": 0.8407407407407408,
+        "macro_f1": 0.474442351983102,
+        "correct": 454,
+        "class_f1": [
+          0.8904299583911235,
+          0.2,
+          0.0,
+          0.8073394495412844
+        ]
+      },
+      "real_outline_damage": {
+        "buildings": 712,
+        "accuracy": 0.8160112359550562,
+        "macro_f1": 0.4678671080069374,
+        "correct": 581,
+        "class_f1": [
+          0.8683351468988031,
+          0.2222222222222222,
+          0.0,
+          0.7809110629067245
+        ]
+      },
+      "share_real_detected_and_correct": 0.6376404494382022
+    },
+    "socal-fire": {
+      "detected_matched_damage": {
+        "buildings": 169,
+        "accuracy": 0.7810650887573964,
+        "macro_f1": 0.32714503484320556,
+        "correct": 132,
+        "class_f1": [
+          0.8710801393728222,
+          0.0,
+          0.0,
+          0.4375
+        ]
+      },
+      "real_outline_damage": {
+        "buildings": 292,
+        "accuracy": 0.726027397260274,
+        "macro_f1": 0.36283748532672494,
+        "correct": 212,
+        "class_f1": [
+          0.8337028824833703,
+          0.0,
+          0.11764705882352941,
+          0.5
+        ]
+      },
+      "share_real_detected_and_correct": 0.4520547945205479
+    }
+  },
+  "integrity": {
+    "hashes_before": {
+      "best_model.pth": "738e4f4638f4a8c4c3d725873f0b4bfec770e921bae40ef66224da5aab86ef8f",
+      "test_results.json": "4ef79f40082da4e30743cbbac2f5caa2959bc9e5b7c996313d2e190c35c25f8e",
+      "detector_weights\\xview2_localization.h5": "86028c20806c554d42dd5da5f2ed76912e5673da667c250ed3b0dde900925b52"
+    },
+    "hashes_after": {
+      "best_model.pth": "738e4f4638f4a8c4c3d725873f0b4bfec770e921bae40ef66224da5aab86ef8f",
+      "test_results.json": "4ef79f40082da4e30743cbbac2f5caa2959bc9e5b7c996313d2e190c35c25f8e",
+      "detector_weights\\xview2_localization.h5": "86028c20806c554d42dd5da5f2ed76912e5673da667c250ed3b0dde900925b52"
+    },
+    "hashes_matched": true
+  },
+  "integrity_note": "best_model.pth, test_results.json, and official detector weights were read-only; no Git push was performed."
+}

@@ -2,7 +2,7 @@
 
 STRICT RULE:
 - Default mode evaluates ONLY outputs/val_split.json (validation split).
-- Test mode (--split test) reads C:\\xbd\\test (or --test-dir / XBD_TEST_DIR) ONLY when
+- Test mode (--split test) reads `path\\to\\xbd\\test` (or --test-dir / XBD_TEST_DIR) ONLY when
   explicitly invoked by the user at the very end. Do NOT run test mode during development.
 """
 
@@ -26,7 +26,7 @@ from dataset import CLASSES, XBDPairs, colorize_damage, discover_pairs
 from model import SiameseUNet
 from train import MetricAccumulator
 
-DEFAULT_TEST_DIR = Path(os.environ.get("XBD_TEST_DIR", r"D:\xbd\test"))
+DEFAULT_TEST_DIR = Path(os.environ.get("XBD_TEST_DIR", Path(__file__).resolve().parent / "test"))
 
 
 def save_confusion_matrix(cm: np.ndarray, out_path: Path) -> None:
